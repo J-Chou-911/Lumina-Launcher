@@ -411,7 +411,8 @@
       if (e.pointerType !== "touch") leaveGallery();
     });
     get(".showcase").addEventListener("focusout", e => {
-      if (!e.currentTarget.contains(e.relatedTarget)) leaveGallery();
+      // Hiding the previously focused panel after closing the dialog briefly focuses the body.
+      if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) leaveGallery();
     });
     show(Math.max(0, fromLink()), false);
     window.addEventListener("hashchange", followLink);
