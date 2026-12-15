@@ -6,6 +6,16 @@ Lumina puts your installed mods and the download catalog side by side. Compare a
 
 Built in Rust with a native interface in English and Simplified Chinese. **Always free.** No ads, subscriptions or paid features. A small, invitation-only beta is in preparation.
 
+## Microsoft sign-in and game access
+
+Manage instances, mods, resource packs, modpacks and blueprints without signing in. To play, use a personal Microsoft account with access to Minecraft: Java Edition. Enter the device code on Microsoft’s website. Lumina never asks for your Microsoft password.
+
+Before each launch, Lumina verifies your Java Edition entitlement and player profile online. If verification fails or the service is unreachable, the game stays closed. Offline accounts, third-party sign-ins and custom skins cannot authorize play.
+
+**Integration status**
+
+Lumina has registered its own Microsoft application. We have yet to submit the application for Minecraft Java Edition API access, and access has not been approved. End-to-end sign-in and gameplay testing is pending.
+
 ## A light footprint
 
 | Local Windows measurement | Result |
@@ -47,6 +57,16 @@ Browse local and instance libraries, search the CMS schematic catalog, rotate a 
 ## 简体中文
 
 Lumina 是使用 Rust 开发的 Windows 原生 Minecraft Java 版启动器，支持简体中文和英文。**永久免费，无广告、订阅或付费功能。** 项目正在筹备小范围邀请测试。
+
+### 微软登录与游戏权限
+
+管理实例、模组、资源包、整合包和蓝图无需登录。启动游戏需要拥有 Minecraft Java 版权益的个人微软账户。请在微软官网输入设备码并完成授权，Lumina 不收集微软账户密码。
+
+每次启动前，Lumina 都会在线核验 Java 版权益和玩家档案。验证失败或无法连接服务时，游戏不会启动。离线账户、第三方登录和自定义皮肤均无法用于启动游戏。
+
+**接入进展**　Lumina 已注册自有微软应用。Minecraft Java 版 API 接入尚未提交审核，也尚未获批。实际登录并进入游戏的完整流程仍待验证。
+
+### 主要功能
 
 - **轻量启动**　主程序 19.76 MiB。本机空配置测试中，启动后工作集约 27.81 MiB，窗口就绪中位数为 47 毫秒。清空 Java 探测缓存后，跨固定磁盘识别 5 套 Java 的中位数为 112 毫秒。实际速度受系统权限、硬件与目录结构影响。
 - **左右对照**　左侧管理实例已有模组，右侧按游戏版本和加载器检索和下载 Modrinth 与 CurseForge 资源。支持批量更新、切换兼容历史版本，已匹配的条目可直达原项目与 MC 百科。CurseForge 联网功能需要有效授权，Lumina 尚未取得专用密钥。
