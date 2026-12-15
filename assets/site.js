@@ -87,7 +87,7 @@
     refreshControls();
     if (slider) describeLayer();
     if (model) describeModel();
-    const notes = get(".memory-note a");
+    const notes = get("[data-notes]");
     if (notes) notes.hash = chinese ? "简体中文" : "";
   }
   get("#language").addEventListener("click", () => {
@@ -345,6 +345,104 @@
     spin.classList.remove("dragging");
   });
   if (angle) rotate(0);
+
+  // One large stage, with a stable URL for each launcher screen.
+  const tools = get(".tools");
+  if (tools) {
+    const tabs = all("[data-open]");
+    const panels = tabs.map(tab => document.getElementById(tab.dataset.open));
+    const items = panels.map(panel => previews.find(item => panel.contains(item.link)));
+    let current = -1;
+    let delay;
+    tools.setAttribute("role", "tablist");
+    function show(index, play) {
+      clearTimeout(delay);
+      if (index !== current) {
+        if (current >= 0) stopPreview(items[current]);
+        current = index;
+        tabs.forEach((tab, i) => {
+          tab.setAttribute("aria-selected", String(index === i));
+          tab.tabIndex = index === i ? 0 : -1;
+          panels[i].hidden = index !== i;
+        });
+      }
+      if (play) startPreview(items[index], "gallery");
+    }
+    const fromLink = () => tabs.findIndex(tab => tab.hash === location.hash);
+    function followLink() {
+      const index = fromLink();
+      if (index < 0) return;
+      show(index, false);
+      get("#screenshots").scrollIntoView({behavior: "instant"});
+    }
+    tabs.forEach((tab, index) => {
+      tab.id = "tab-" + tab.dataset.open;
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", tab.dataset.open);
+      panels[index].setAttribute("role", "tabpanel");
+      panels[index].setAttribute("aria-labelledby", tab.id);
+      tab.addEventListener("pointerenter", event => {
+        if (!hover.matches || event.pointerType === "touch" || event.buttons) return;
+        clearTimeout(delay);
+        delay = setTimeout(() => show(index, true), 115);
+      });
+      tab.addEventListener("pointerleave", () => clearTimeout(delay));
+      tab.addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        show(index, true);
+        try { history.replaceState(null, "", tab.hash); } catch { /* Local preview. */ }
+      });
+      tab.addEventListener("keydown", event => {
+        const last = tabs.length - 1;
+        const next = {ArrowUp: index - 1, ArrowLeft: index - 1, ArrowRight: index + 1,
+          ArrowDown: index + 1, Home: 0, End: last, " ": index}[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        const target = (next + tabs.length) % tabs.length;
+        tabs[target].focus();
+        tabs[target].click();
+      });
+    });
+    const leaveGallery = () => {
+      if (activePreview?.intent === "gallery") stopPreview();
+    };
+    get(".showcase").addEventListener("pointerleave", e => {
+      if (e.pointerType !== "touch") leaveGallery();
+    });
+    get(".showcase").addEventListener("focusout", e => {
+      if (!e.currentTarget.contains(e.relatedTarget)) leaveGallery();
+    });
+    show(Math.max(0, fromLink()), false);
+    window.addEventListener("hashchange", followLink);
+    if (fromLink() >= 0) window.addEventListener("load", followLink, {once: true});
+  }
+
+  // Each block lights up at the response end for one 2 MiB range.
+  const segments = get(".segments");
+  if (segments) {
+    for (const time of segments.dataset.schedule.split(",")) {
+      const cell = document.createElement("span");
+      cell.style.setProperty("--end", time + "ms");
+      segments.append(cell);
+    }
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    function replay() {
+      segments.classList.remove("running");
+      void segments.offsetWidth;
+      segments.classList.add("running");
+    }
+    const playOnce = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      if (!reduced.matches) replay();
+      playOnce.disconnect();
+    });
+    playOnce.observe(segments);
+    const button = get("#replay");
+    button.addEventListener("click", replay);
+    button.hidden = reduced.matches;
+    reduced.addEventListener("change", () => { button.hidden = reduced.matches; });
+  }
 
   const watcher = new IntersectionObserver(entries => {
     for (const entry of entries) {

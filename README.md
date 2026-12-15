@@ -2,57 +2,54 @@
 
 <p align="center">
   <a href="https://j-chou-911.github.io/Lumina-Launcher/?lang=en"><strong>Website</strong></a> &nbsp;·&nbsp;
-  <a href="https://j-chou-911.github.io/Lumina-Launcher/?lang=en#screenshots">Interface tour</a> &nbsp;·&nbsp;
-  <a href="docs/R59.md">Benchmarks</a> &nbsp;·&nbsp;
+  <a href="https://j-chou-911.github.io/Lumina-Launcher/?lang=en#screenshots">Demos</a> &nbsp;·&nbsp;
+  <a href="docs/benchmarks.md">Benchmarks</a> &nbsp;·&nbsp;
   <a href="docs/README.zh-CN.md">简体中文</a>
 </p>
 
-**Lumina** is a lightweight, native Windows launcher for Minecraft: Java Edition. Each instance keeps its own game directory, loader, Java runtime and memory settings. Optional tools integrate into the launcher as plugins.
+**Lumina** is a lightweight, full-featured Minecraft: Java Edition launcher for Windows x64. Built with Rust and Slint, it includes segmented downloads, Java discovery and modpack tools. Optional plugins load on demand.
 
-Built with Rust and Slint for Windows x64. Available in English and Simplified Chinese. Lumina is free, with no ads or subscriptions. An invitation-only beta is in preparation. There’s no public download yet.
-
-## The launcher
-
-The [Play page](https://j-chou-911.github.io/Lumina-Launcher/?lang=en#instances) shows the selected instance and its launch controls. Open **Manage** to check the loader, adjust the game’s memory allocation or go straight to the instance folders.
-
-| [Instance settings](https://j-chou-911.github.io/Lumina-Launcher/?lang=en#runtime) | [Launcher preferences](https://j-chou-911.github.io/Lumina-Launcher/?lang=en#preferences) |
-| :--- | :--- |
-| [![Memory, Java and loader settings for a NeoForge instance](assets/screenshots/runtime.webp)](https://j-chou-911.github.io/Lumina-Launcher/?lang=en#runtime) | [![Launcher appearance and launch preferences](assets/screenshots/preferences.webp)](https://j-chou-911.github.io/Lumina-Launcher/?lang=en#preferences) |
-| [Game version and loader](https://j-chou-911.github.io/Lumina-Launcher/?lang=en#new-instance) · [Instance files](https://j-chou-911.github.io/Lumina-Launcher/?lang=en#instance-files) | [Light, Dark and OLED Black](https://j-chou-911.github.io/Lumina-Launcher/?lang=en#themes) |
-
-**[Get mods](https://j-chou-911.github.io/Lumina-Launcher/?lang=en#get-mods)** opens Modrinth beside the installed list. The two searches work independently, with online results filtered by Minecraft version and loader. The [recordings](https://j-chou-911.github.io/Lumina-Launcher/?lang=en#content) use two real 1.21.1 instances with 224 and 106 mods.
-
-Lumina exports CurseForge ZIP and Modrinth `.mrpack` files. CurseForge search and downloads require authorized access. Lumina doesn’t have a dedicated CurseForge API key yet.
+**Free, no ads or subscriptions.** A private beta is in preparation. No public download yet.
 
 ## Performance
 
-| R59 standard build | Measured on Windows x64 |
-| :--- | ---: |
-| Executable size | 19.79 MiB |
-| Time to a responsive window, empty profile | 48.34 ms |
-| Working set on Play, two instances | 32.94 MiB |
-| Working set with 224 mods listed | 39.76 MiB |
+| Executable | Window ready | Java discovery | Rescan 224 indexed mods |
+| ---: | ---: | ---: | ---: |
+| **19.8 MiB** | **48 ms** | **112 ms** for 5 runtimes | **2.9 ms** |
 
-Startup is the median of 25 launches. The two memory figures are medians of seven runs each on the same PC, with Minecraft closed. [Test conditions, CPU time and raw measurements →](docs/R59.md)
+| Launcher activity | Working set |
+| :--- | ---: |
+| Home with two instances | 32.9 MiB |
+| Browsing 224 installed mods | 39.8 MiB |
+| Downloading in 16 parallel streams, local test | 41.7 MiB |
+| Previewing a Sable structure with the Create plugin | 46.2 MiB |
+
+**Segmented downloads** reached **135.4 MiB/s** against **8.1 MiB/s** for one stream in a local test with a per-connection limit. One real-world download was reported at about **33 MB/s** with **88 MB** of launcher memory in use.
+
+[Conditions and raw data](docs/benchmarks.md) · Medians on one Windows PC, excluding the game. The online observation is separate.
+
+## Mods and modpacks
+
+[![Installed mods beside a Modrinth search in Lumina](assets/screenshots/get-mods.webp)](https://j-chou-911.github.io/Lumina-Launcher/?lang=en#get-mods)
+
+Search Modrinth alongside the installed list, filtered by game version and loader. [Export a selection of instance files](https://j-chou-911.github.io/Lumina-Launcher/?lang=en#instance-files) as a Modrinth `.mrpack` or CurseForge ZIP.
+
+[Game setup](https://j-chou-911.github.io/Lumina-Launcher/?lang=en#new-instance) · [Java and memory](https://j-chou-911.github.io/Lumina-Launcher/?lang=en#runtime) · [Installed mods](https://j-chou-911.github.io/Lumina-Launcher/?lang=en#mod-list) · [Themes](https://j-chou-911.github.io/Lumina-Launcher/?lang=en#themes)
 
 ## Everything is a plugin
 
-The launcher handles installation, configuration and game startup. The **+** menu is for optional tools. Once installed, a plugin has its own entry in the top bar and loads when opened.
-
-**Create schematics** is the first plugin in development. It uses resources from the selected instance to display [Create builds by layer](https://j-chou-911.github.io/Lumina-Launcher/blueprints.html?lang=en#create) and [Sable structures in their saved positions](https://j-chou-911.github.io/Lumina-Launcher/blueprints.html?lang=en#sable). The standard launcher runs without it.
-
-[Plugin installation](https://j-chou-911.github.io/Lumina-Launcher/?lang=en#extension-install) · [Interactive preview](https://j-chou-911.github.io/Lumina-Launcher/blueprints.html?lang=en) · [CMS catalog](https://j-chou-911.github.io/Lumina-Launcher/blueprints.html?lang=en#cms)
+[Install a plugin](https://j-chou-911.github.io/Lumina-Launcher/?lang=en#extension-install) from the **+** menu. It gets a tab of its own and loads when you open it. [Create schematics and Sable structures](https://j-chou-911.github.io/Lumina-Launcher/blueprints.html?lang=en) are part of the first optional plugin, currently in development.
 
 ## Microsoft sign-in
 
-You can manage instances and schematics while signed out. Playing requires a personal Microsoft account with access to Minecraft: Java Edition. Authorization takes place on Microsoft’s device-code page. Lumina never receives your password.
+Instance management works while signed out. Playing requires a personal Microsoft account with access to Minecraft: Java Edition. Sign in on Microsoft’s device-code page. Lumina never receives your password.
 
-Before every launch, Lumina checks your game entitlement and player profile online. Launch is blocked if the service is unreachable, the profile doesn’t match or the check fails. Offline and third-party accounts are unsupported.
+Every launch requires an online entitlement check and a matching player profile. Offline and third-party accounts are unsupported.
 
-**15 December 2026** · Lumina’s Microsoft app is registered. The request for Java Edition API access has been submitted. [Approval and end-to-end gameplay testing are pending.](https://j-chou-911.github.io/Lumina-Launcher/?lang=en#sign-in)
+**API status** · App registered and access requested. Approval and end-to-end game launch testing are pending.
 
 ---
 
-This repository contains the website, [documentation](docs/) and [demo media](assets/). Launcher source and test builds remain private.
+This repository hosts the website, documentation and demo media. Launcher source and builds remain private.
 
-Lumina is an independent project. It is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft. Lumina is unaffiliated with CurseForge, Modrinth and the Create team.
+Lumina is an independent project. It is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.
