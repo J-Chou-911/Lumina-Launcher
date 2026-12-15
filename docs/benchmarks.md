@@ -45,9 +45,11 @@ Throughput covers the first accepted request to the last response finish on the 
 
 **Online observation** · A user reported roughly 33 MB/s with about 88 MB of launcher memory in use. The memory counter and sampling time were not recorded. The original units are preserved. This observation is excluded from the benchmark medians.
 
-## Demo media
+## Web demos
 
-The English recordings use the same revision’s release-mode Slint capture build with copies of real instance data. Clips show the controls for installation and downloading without installing a game or mod. Lumina loads embedded icons or matches projects on Modrinth. User content retains its original language. The [optional plugin](https://j-chou-911.github.io/Lumina-Launcher/blueprints.html?lang=en) shows rendered views of saved structures without simulating physics.
+The browser redraws the launcher’s interface from the same release-mode Slint layout, using an isolated copy of two real instances. Each demo contains only the visible controls, sample text and artwork. Shared icons come from the launcher’s local cache and Modrinth matching. Light, Dark and OLED Black use the native palettes.
+
+The demos do not sign in, install files or launch Minecraft. The [optional plugin](https://j-chou-911.github.io/Lumina-Launcher/blueprints.html?lang=en) displays rendered views of saved structures without simulating physics.
 
 ## 简体中文
 
@@ -96,6 +98,8 @@ The English recordings use the same revision’s release-mode Slint capture buil
 
 **实际下载** · 用户观察到下载约 33 MB/s 时，启动器内存占用约 88 MB。未记录内存计数器类型与采样时点，保留原单位，未计入上述测试。
 
-### 演示素材
+### 网页演示
 
-英文录屏使用同一版代码的 Slint 发布模式录制构建和真实实例副本。安装和下载演示停在操作界面，未实际安装游戏或模组。图标由启动器从文件中读取或匹配 Modrinth 项目。实例名和社区内容保留原文。[插件预览](https://j-chou-911.github.io/Lumina-Launcher/blueprints.html?lang=zh-CN)使用已保存结构的渲染视图，不模拟游戏内物理效果。
+浏览器根据同版 Slint 界面的布局重绘控件。演示取自两个真实实例的隔离副本，仅保留出镜的文字、图标与动作。图标来自启动器本地缓存和 Modrinth 匹配结果，浅色、深色与 OLED 纯黑沿用启动器配色。
+
+演示不会登录、安装文件或启动游戏。[可选插件预览](https://j-chou-911.github.io/Lumina-Launcher/blueprints.html?lang=zh-CN)展示已保存的结构，不模拟游戏内物理效果。

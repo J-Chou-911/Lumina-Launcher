@@ -12,9 +12,12 @@
   <meta property="og:image" content="https://j-chou-911.github.io/Lumina-Launcher/assets/screenshots/sable-vehicle.webp">
   <meta property="og:url" content="https://j-chou-911.github.io/Lumina-Launcher/blueprints.html">
   <link rel="canonical" href="https://j-chou-911.github.io/Lumina-Launcher/blueprints.html">
-  <link rel="icon" href="assets/lumina.png" type="image/png">
-  <link rel="stylesheet" href="assets/site.css?v=bdda6361">
-  <script src="assets/site.js?v=3ca04ee8" defer></script>
+  <link rel="icon" href="assets/brand/lumina.png" type="image/png">
+  <link rel="preload" href="assets/demo/scenes/sable-vehicle.json" as="fetch" crossorigin>
+  <link rel="preload" href="assets/demo/art/launcher.webp" as="image">
+  <link rel="stylesheet" href="assets/site.css?v=0d161128">
+  <script src="assets/demo/player.js?v=e4b2d3d2" defer></script>
+  <script src="assets/site.js?v=6def4265" defer></script>
 </head>
 <body id="top" data-plugin>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -36,7 +39,7 @@
   <a class="skip" href="#main" data-zh="跳至正文">Skip to content</a>
   <header class="mast">
     <div class="wrap mast-inner">
-      <a href="index.html" data-page class="brand"><img src="assets/lumina.png" alt="" width="34" height="34">Lumina</a>
+      <a href="index.html" data-page class="brand"><img src="assets/brand/lumina.png" alt="" width="34" height="34">Lumina</a>
       <nav aria-label="On this page" data-label="页面导航">
         <a href="index.html" data-zh="启动器" data-page>Launcher</a>
         <a href="#sable">Sable</a>
@@ -46,9 +49,9 @@
       </nav>
       <div class="preferences js-only">
         <div class="themes" role="group" aria-label="Page theme" data-label="网页主题">
-          <button data-mode="light" aria-label="Light" data-label="浅色" aria-pressed="true"><svg class="ico"><use href="#sun"/></svg></button>
-          <button data-mode="dark" aria-label="Dark" data-label="深色" aria-pressed="false"><svg class="ico"><use href="#moon"/></svg></button>
-          <button data-mode="oled" aria-label="OLED Black" data-label="OLED 纯黑" aria-pressed="false"><svg class="ico"><use href="#black"/></svg></button>
+          <button type="button" data-mode="light" aria-label="Light" data-label="浅色" aria-pressed="true"><svg class="ico"><use href="#sun"/></svg></button>
+          <button type="button" data-mode="dark" aria-label="Dark" data-label="深色" aria-pressed="false"><svg class="ico"><use href="#moon"/></svg></button>
+          <button type="button" data-mode="oled" aria-label="OLED Black" data-label="OLED 纯黑" aria-pressed="false"><svg class="ico"><use href="#black"/></svg></button>
         </div>
         <button id="language"><svg class="ico"><use href="#world"/></svg><span lang="zh-CN">中文</span></button>
       </div>
@@ -66,15 +69,15 @@
         </div>
       </div>
       <figure class="hero-clip window" data-clip="sable-vehicle" id="sable-vehicle">
-        <a class="stage preview" href="assets/motion/sable-vehicle.mp4" data-view>
-          <img src="assets/screenshots/sable-vehicle.webp" width="1200" height="750" alt="A Sable vehicle in the Create schematics viewer. Hover to play, click to enlarge." data-alt="在蓝图扩展中预览 Sable 越野车。悬停播放，点击放大。">
-          <video id="intro-video" width="1200" height="750" muted loop playsinline preload="none" aria-hidden="true"></video>
-          <div class="timeline" aria-hidden="true"><div></div></div>
-        </a>
+        <button type="button" class="stage preview" aria-label="View A Sable vehicle in the Create schematics viewer. Hover to play, click to enlarge." data-label="查看在蓝图扩展中预览 Sable 越野车。悬停播放，点击放大。" data-view>
+          <canvas id="intro-demo" class="demo" width="8" height="5" aria-hidden="true"></canvas>
+          <span class="timeline" aria-hidden="true"><span></span></span>
+          <noscript><img src="assets/screenshots/sable-vehicle.webp" width="1200" height="750" alt="A Sable vehicle in the Create schematics viewer. Hover to play, click to enlarge." data-alt="在蓝图扩展中预览 Sable 越野车。悬停播放，点击放大。"></noscript>
+        </button>
         <figcaption>
           <button class="play js-only" id="intro-play" aria-label="Play"><svg class="ico"><use href="#play-icon"/></svg></button>
           <span class="clip-title sr-only" data-zh="Sable 越野车 · 结构与材料">Sable off-roader · Structure and materials</span>
-          <a href="assets/motion/sable-vehicle.mp4" class="icon-link" data-view aria-label="Enlarge demo" data-label="放大演示"><svg class="ico"><use href="#expand"/></svg></a>
+          <button type="button" class="icon-link" data-view aria-label="Enlarge demo" data-label="放大演示"><svg class="ico"><use href="#expand"/></svg></button>
         </figcaption>
       </figure>
     </section>
@@ -94,7 +97,7 @@
             </div>
             <div class="render">
               <div id="spin">
-                <img id="model" src="assets/sable/vehicle.webp" width="3696" height="2688" loading="lazy" draggable="false" alt="Painted Sable off-roader">
+                <img id="model" src="assets/blueprints/sable/vehicle.webp" width="3696" height="2688" loading="lazy" draggable="false" alt="Painted Sable off-roader">
               </div>
             </div>
             <figcaption class="layer-controls">
@@ -110,14 +113,12 @@
         </div>
         <div class="feature structure">
           <article class="clip" id="sable-structure" data-clip="sable-structure">
-            <a class="watch preview" href="assets/motion/sable-structure.mp4" data-view>
-              <img loading="lazy" src="assets/screenshots/sable-structure.webp" width="1200" height="750" alt="A bare Sable chassis in the Create schematics library" data-alt="机械动力蓝图库中的 Sable 越野底盘">
-              <video width="1200" height="750" muted loop playsinline preload="none" aria-hidden="true"></video>
-              <span class="watch-label"><svg class="ico"><use href="#play-icon"/></svg>0:07</span>
-            </a>
+            <button type="button" class="watch preview" aria-label="View A bare Sable chassis in the Create schematics library" data-label="查看机械动力蓝图库中的 Sable 越野底盘" data-view>
+              <canvas class="demo" width="8" height="5" aria-hidden="true"></canvas>
+            </button>
             <div class="row">
               <h3 class="clip-title" data-zh="对照底盘和包壳结构">Compare the chassis and shell</h3>
-              <a class="icon-link" data-view href="assets/motion/sable-structure.mp4" aria-label="Enlarge · Compare the chassis and shell" data-label="放大 · 对照底盘和包壳结构"><svg class="ico"><use href="#expand"/></svg></a>
+              <button type="button" class="icon-link" data-view aria-label="Enlarge · Compare the chassis and shell" data-label="放大 · 对照底盘和包壳结构"><svg class="ico"><use href="#expand"/></svg></button>
             </div>
 
           </article>
@@ -144,7 +145,7 @@
           </div>
           <figure class="viewer">
             <div class="render">
-              <img id="layer-image" loading="lazy" width="1200" height="936" src="assets/layers/layer-07.webp" alt="Warehouse schematic, layers 1–7" data-alt="仓库蓝图第 1 至 7 层">
+              <img id="layer-image" loading="lazy" width="1200" height="936" src="assets/blueprints/layers/layer-07.webp" alt="Warehouse schematic, layers 1–7" data-alt="仓库蓝图第 1 至 7 层">
             </div>
             <figcaption class="layer-controls js-only">
               <div class="row">
@@ -161,27 +162,23 @@
         <div class="gallery create-gallery">
 
           <article class="clip" id="create-warehouse" data-clip="create-warehouse">
-            <a class="watch preview" href="assets/motion/create-warehouse.mp4" data-view>
-              <img loading="lazy" src="assets/screenshots/warehouse.webp" width="1200" height="750" alt="Warehouse in the English Create schematics viewer" data-alt="英文机械动力蓝图库中的仓库预览">
-              <video width="1200" height="750" muted loop playsinline preload="none" aria-hidden="true"></video>
-              <span class="watch-label"><svg class="ico"><use href="#play-icon"/></svg>0:07</span>
-            </a>
+            <button type="button" class="watch preview" aria-label="View Warehouse in the English Create schematics viewer" data-label="查看英文机械动力蓝图库中的仓库预览" data-view>
+              <canvas class="demo" width="8" height="5" aria-hidden="true"></canvas>
+            </button>
             <div class="row">
               <h3 class="clip-title" data-zh="旋转仓库蓝图">Rotate the warehouse</h3>
-              <a class="icon-link" data-view href="assets/motion/create-warehouse.mp4" aria-label="Enlarge · Rotate the warehouse" data-label="放大 · 旋转仓库蓝图"><svg class="ico"><use href="#expand"/></svg></a>
+              <button type="button" class="icon-link" data-view aria-label="Enlarge · Rotate the warehouse" data-label="放大 · 旋转仓库蓝图"><svg class="ico"><use href="#expand"/></svg></button>
             </div>
 
           </article>
 
           <article class="clip" id="materials" data-clip="materials">
-            <a class="watch preview" href="assets/motion/materials.mp4" data-view>
-              <img loading="lazy" src="assets/screenshots/materials.webp" width="1200" height="750" alt="Material counts and simplified models in the warehouse" data-alt="仓库的材料数量和简化模型提示">
-              <video width="1200" height="750" muted loop playsinline preload="none" aria-hidden="true"></video>
-              <span class="watch-label"><svg class="ico"><use href="#play-icon"/></svg>0:06</span>
-            </a>
+            <button type="button" class="watch preview" aria-label="View Material counts and simplified models in the warehouse" data-label="查看仓库的材料数量和简化模型提示" data-view>
+              <canvas class="demo" width="8" height="5" aria-hidden="true"></canvas>
+            </button>
             <div class="row">
               <h3 class="clip-title" data-zh="核对方块清单">Check the materials</h3>
-              <a class="icon-link" data-view href="assets/motion/materials.mp4" aria-label="Enlarge · Check the materials" data-label="放大 · 核对方块清单"><svg class="ico"><use href="#expand"/></svg></a>
+              <button type="button" class="icon-link" data-view aria-label="Enlarge · Check the materials" data-label="放大 · 核对方块清单"><svg class="ico"><use href="#expand"/></svg></button>
             </div>
 
           </article>
@@ -198,14 +195,12 @@
 
           </div>
           <article class="clip" id="cms" data-clip="cms">
-            <a class="watch preview" href="assets/motion/cms.mp4" data-view>
-              <img loading="lazy" src="assets/screenshots/cms.webp" width="1200" height="750" alt="CMS schematic results and files for two Minecraft versions" data-alt="CMS 蓝图站搜索结果与两个游戏版本的文件">
-              <video width="1200" height="750" muted loop playsinline preload="none" aria-hidden="true"></video>
-              <span class="watch-label"><svg class="ico"><use href="#play-icon"/></svg>0:07</span>
-            </a>
+            <button type="button" class="watch preview" aria-label="View CMS schematic results and files for two Minecraft versions" data-label="查看CMS 蓝图站搜索结果与两个游戏版本的文件" data-view>
+              <canvas class="demo" width="8" height="5" aria-hidden="true"></canvas>
+            </button>
             <div class="row">
               <h3 class="clip-title" data-zh="作品详情与版本文件">Project and version details</h3>
-              <a class="icon-link" data-view href="assets/motion/cms.mp4" aria-label="Enlarge · Project and version details" data-label="放大 · 作品详情与版本文件"><svg class="ico"><use href="#expand"/></svg></a>
+              <button type="button" class="icon-link" data-view aria-label="Enlarge · Project and version details" data-label="放大 · 作品详情与版本文件"><svg class="ico"><use href="#expand"/></svg></button>
             </div>
           </article>
         </div>
@@ -224,7 +219,7 @@
   <footer class="separator">
     <div class="wrap">
       <div class="row">
-        <a class="brand" href="#top"><img src="assets/lumina.png" width="30" height="30" alt="">Lumina</a>
+        <a class="brand" href="#top"><img src="assets/brand/lumina.png" width="30" height="30" alt="">Lumina</a>
         <a class="text-link" href="https://github.com/J-Chou-911/Lumina-Launcher">GitHub <svg class="ico"><use href="#up-right"/></svg></a>
       </div>
       <p data-zh="Lumina 是独立项目，非 Minecraft 官方产品，未获 Mojang 或 Microsoft 批准，与两者均无关联。">Lumina is an independent project. It is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.</p>
@@ -233,12 +228,19 @@
   <dialog id="cinema" aria-labelledby="clip-name">
     <form method="dialog" class="row">
       <h3 id="clip-name"></h3>
-      <button class="icon-link" aria-label="Close" data-label="关闭" autofocus><svg class="ico"><use href="#close"/></svg></button>
+      <div class="viewer-actions">
+        <div class="themes" role="group" aria-label="Theme" data-label="主题">
+          <button type="button" data-mode="light" aria-label="Light" data-label="浅色" aria-pressed="true"><svg class="ico"><use href="#sun"/></svg></button>
+          <button type="button" data-mode="dark" aria-label="Dark" data-label="深色" aria-pressed="false"><svg class="ico"><use href="#moon"/></svg></button>
+          <button type="button" data-mode="oled" aria-label="OLED Black" data-label="OLED 纯黑" aria-pressed="false"><svg class="ico"><use href="#black"/></svg></button>
+        </div>
+        <button class="icon-link" aria-label="Close" data-label="关闭" autofocus><svg class="ico"><use href="#close"/></svg></button>
+      </div>
     </form>
-    <video id="film" controls loop playsinline muted></video>
-    <div class="film-links">
-      <a id="still" href="assets/screenshots/sable-vehicle.webp" data-zh="看原图">Full-size still</a>
-      <a id="film-link" href="assets/motion/sable-vehicle.mp4" data-zh="打开原视频">Original video</a>
+    <canvas id="film" class="demo" width="8" height="5" role="img" aria-labelledby="clip-name"></canvas>
+    <div class="slider controls">
+      <button type="button" id="film-play" class="play" aria-label="Play"><svg class="ico"><use href="#play-icon"/></svg></button>
+      <input type="range" min="0" max="1000" step="1" value="0" id="position" aria-label="Animation progress" data-label="演示进度">
     </div>
   </dialog>
 </body>

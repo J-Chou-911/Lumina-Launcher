@@ -9,12 +9,15 @@
   <meta property="og:title" content="Lumina Launcher">
   <meta property="og:type" content="website">
   <meta property="og:description" content="A native Rust launcher for Minecraft: Java Edition. Fast Java discovery, segmented downloads, modpack tools and optional plugins.">
-  <meta property="og:image" content="https://j-chou-911.github.io/Lumina-Launcher/assets/cover.png">
+  <meta property="og:image" content="https://j-chou-911.github.io/Lumina-Launcher/assets/brand/cover.png">
   <meta property="og:url" content="https://j-chou-911.github.io/Lumina-Launcher/">
   <link rel="canonical" href="https://j-chou-911.github.io/Lumina-Launcher/">
-  <link rel="icon" href="assets/lumina.png" type="image/png">
-  <link rel="stylesheet" href="assets/site.css?v=bdda6361">
-  <script src="assets/site.js?v=3ca04ee8" defer></script>
+  <link rel="icon" href="assets/brand/lumina.png" type="image/png">
+  <link rel="preload" href="assets/demo/scenes/instances.json" as="fetch" crossorigin>
+  <link rel="preload" href="assets/demo/art/launcher.webp" as="image">
+  <link rel="stylesheet" href="assets/site.css?v=0d161128">
+  <script src="assets/demo/player.js?v=e4b2d3d2" defer></script>
+  <script src="assets/site.js?v=6def4265" defer></script>
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -37,7 +40,7 @@
   <a class="skip" href="#main" data-zh="跳至正文">Skip to content</a>
   <header class="mast">
     <div class="wrap mast-inner">
-      <a href="#top" class="brand"><img src="assets/lumina.png" alt="" width="34" height="34">Lumina</a>
+      <a href="#top" class="brand"><img src="assets/brand/lumina.png" alt="" width="34" height="34">Lumina</a>
       <nav aria-label="On this page" data-label="页面导航">
         <a href="#measurements" data-zh="性能">Performance</a>
         <a href="#screenshots" data-zh="界面">Interface</a>
@@ -46,9 +49,9 @@
       </nav>
       <div class="preferences js-only">
         <div class="themes" role="group" aria-label="Page theme" data-label="网页主题">
-          <button data-mode="light" aria-label="Light" data-label="浅色" aria-pressed="true"><svg class="ico"><use href="#sun"/></svg></button>
-          <button data-mode="dark" aria-label="Dark" data-label="深色" aria-pressed="false"><svg class="ico"><use href="#moon"/></svg></button>
-          <button data-mode="oled" aria-label="OLED Black" data-label="OLED 纯黑" aria-pressed="false"><svg class="ico"><use href="#black"/></svg></button>
+          <button type="button" data-mode="light" aria-label="Light" data-label="浅色" aria-pressed="true"><svg class="ico"><use href="#sun"/></svg></button>
+          <button type="button" data-mode="dark" aria-label="Dark" data-label="深色" aria-pressed="false"><svg class="ico"><use href="#moon"/></svg></button>
+          <button type="button" data-mode="oled" aria-label="OLED Black" data-label="OLED 纯黑" aria-pressed="false"><svg class="ico"><use href="#black"/></svg></button>
         </div>
         <button id="language"><svg class="ico"><use href="#world"/></svg><span lang="zh-CN">中文</span></button>
       </div>
@@ -66,15 +69,15 @@
         </div>
       </div>
       <figure class="window hero-clip" id="instances" data-clip="instances">
-          <a class="preview stage" href="assets/motion/instances.mp4" data-view>
-            <img fetchpriority="high" src="assets/screenshots/instances.webp" width="1200" height="750" alt="Lumina on Windows with two installed instances" data-alt="Lumina 主窗口中的两套游戏实例" draggable="false">
-            <video id="intro-video" width="1200" height="750" muted loop playsinline preload="none" aria-hidden="true"></video>
-            <div class="timeline" aria-hidden="true"><div></div></div>
-          </a>
+          <button type="button" class="preview stage" aria-label="View Lumina on Windows with two installed instances" data-label="查看Lumina 主窗口中的两套游戏实例" data-view>
+            <canvas id="intro-demo" class="demo" width="8" height="5" aria-hidden="true"></canvas>
+            <span class="timeline" aria-hidden="true"><span></span></span>
+            <noscript><img fetchpriority="high" src="assets/screenshots/instances.webp" width="1200" height="750" alt="Lumina on Windows with two installed instances" data-alt="Lumina 主窗口中的两套游戏实例" draggable="false"></noscript>
+          </button>
           <figcaption>
             <span class="clip-title sr-only" data-zh="Lumina · 启动">Lumina · Play</span>
             <button class="play js-only" id="intro-play" aria-label="Play"><svg class="ico" aria-hidden="true"><use href="#play-icon"/></svg></button>
-            <a href="assets/motion/instances.mp4" class="icon-link" data-view aria-label="Enlarge · Lumina · Play" data-label="放大 · Lumina · 启动"><svg class="ico" aria-hidden="true"><use href="#expand"/></svg></a>
+            <button type="button" class="icon-link" data-view aria-label="Enlarge · Lumina · Play" data-label="放大 · Lumina · 启动"><svg class="ico" aria-hidden="true"><use href="#expand"/></svg></button>
           </figcaption>
         </figure>
     </section>
@@ -135,83 +138,76 @@
         </div>
         <div class="screens">
           <figure class="window" id="get-mods" data-clip="get-mods">
-          <a class="preview stage" href="assets/motion/get-mods.mp4" data-view>
-            <img loading="lazy" src="assets/screenshots/get-mods.webp" width="1200" height="750" alt="Installed mods and Modrinth results filtered for the active instance" data-alt="当前实例的模组与对应版本的 Modrinth 搜索结果" draggable="false">
-            <video width="1200" height="750" muted loop playsinline preload="none" aria-hidden="true"></video>
-          </a>
+          <button type="button" class="preview stage" aria-label="View Installed mods and Modrinth results filtered for the active instance" data-label="查看当前实例的模组与对应版本的 Modrinth 搜索结果" data-view>
+            <canvas class="demo" width="8" height="5" aria-hidden="true"></canvas>
+            <noscript><img loading="lazy" src="assets/screenshots/get-mods.webp" width="1200" height="750" alt="Installed mods and Modrinth results filtered for the active instance" data-alt="当前实例的模组与对应版本的 Modrinth 搜索结果" draggable="false"></noscript>
+          </button>
           <figcaption>
             <span class="clip-title sr-only" data-zh="模组管理与下载">Modrinth split view</span>
-            <a href="assets/motion/get-mods.mp4" class="icon-link" data-view aria-label="Enlarge · Modrinth split view" data-label="放大 · 模组管理与下载"><svg class="ico" aria-hidden="true"><use href="#expand"/></svg></a>
+            <button type="button" class="icon-link" data-view aria-label="Enlarge · Modrinth split view" data-label="放大 · 模组管理与下载"><svg class="ico" aria-hidden="true"><use href="#expand"/></svg></button>
           </figcaption>
         </figure>
           <figure class="window" id="new-instance" data-clip="new-instance">
-          <a class="preview stage" href="assets/motion/new-instance.mp4" data-view>
-            <img loading="lazy" src="assets/screenshots/new-instance.webp" width="1200" height="750" alt="New instance dialog showing the Minecraft and NeoForge versions" data-alt="新建实例时选择 Minecraft 和 NeoForge 版本" draggable="false">
-            <video width="1200" height="750" muted loop playsinline preload="none" aria-hidden="true"></video>
-          </a>
+          <button type="button" class="preview stage" aria-label="View New instance dialog showing the Minecraft and NeoForge versions" data-label="查看新建实例时选择 Minecraft 和 NeoForge 版本" data-view>
+            <canvas class="demo" width="8" height="5" aria-hidden="true"></canvas>
+          </button>
           <figcaption>
             <span class="clip-title sr-only" data-zh="游戏安装">Game installation</span>
-            <a href="assets/motion/new-instance.mp4" class="icon-link" data-view aria-label="Enlarge · Game installation" data-label="放大 · 游戏安装"><svg class="ico" aria-hidden="true"><use href="#expand"/></svg></a>
+            <button type="button" class="icon-link" data-view aria-label="Enlarge · Game installation" data-label="放大 · 游戏安装"><svg class="ico" aria-hidden="true"><use href="#expand"/></svg></button>
           </figcaption>
         </figure>
           <figure class="window" id="runtime" data-clip="runtime">
-          <a class="preview stage" href="assets/motion/runtime.mp4" data-view>
-            <img loading="lazy" src="assets/screenshots/runtime.webp" width="1200" height="750" alt="Memory, garbage collection and Java options for one instance" data-alt="单个实例的内存分配、垃圾回收与 Java 选项" draggable="false">
-            <video width="1200" height="750" muted loop playsinline preload="none" aria-hidden="true"></video>
-          </a>
+          <button type="button" class="preview stage" aria-label="View Memory, garbage collection and Java options for one instance" data-label="查看单个实例的内存分配、垃圾回收与 Java 选项" data-view>
+            <canvas class="demo" width="8" height="5" aria-hidden="true"></canvas>
+          </button>
           <figcaption>
             <span class="clip-title sr-only" data-zh="Java 与内存">Java and memory</span>
-            <a href="assets/motion/runtime.mp4" class="icon-link" data-view aria-label="Enlarge · Java and memory" data-label="放大 · Java 与内存"><svg class="ico" aria-hidden="true"><use href="#expand"/></svg></a>
+            <button type="button" class="icon-link" data-view aria-label="Enlarge · Java and memory" data-label="放大 · Java 与内存"><svg class="ico" aria-hidden="true"><use href="#expand"/></svg></button>
           </figcaption>
         </figure>
           <figure class="window" id="instance-files" data-clip="instance-files">
-          <a class="preview stage" href="assets/motion/instance-files.mp4" data-view>
-            <img loading="lazy" src="assets/screenshots/instance-files.webp" width="1200" height="750" alt="The mods folder open on page 1 of 23 in Export instance" data-alt="Export instance 中展开的 mods 文件夹，共 23 页" draggable="false">
-            <video width="1200" height="750" muted loop playsinline preload="none" aria-hidden="true"></video>
-          </a>
+          <button type="button" class="preview stage" aria-label="View The mods folder open on page 1 of 23 in Export instance" data-label="查看Export instance 中展开的 mods 文件夹，共 23 页" data-view>
+            <canvas class="demo" width="8" height="5" aria-hidden="true"></canvas>
+          </button>
           <figcaption>
             <span class="clip-title sr-only" data-zh="整合包导出">Modpack export</span>
-            <a href="assets/motion/instance-files.mp4" class="icon-link" data-view aria-label="Enlarge · Modpack export" data-label="放大 · 整合包导出"><svg class="ico" aria-hidden="true"><use href="#expand"/></svg></a>
+            <button type="button" class="icon-link" data-view aria-label="Enlarge · Modpack export" data-label="放大 · 整合包导出"><svg class="ico" aria-hidden="true"><use href="#expand"/></svg></button>
           </figcaption>
         </figure>
           <figure class="window" id="mod-list" data-clip="mod-list">
-          <a class="preview stage" href="assets/motion/mod-list.mp4" data-view>
-            <img loading="lazy" src="assets/screenshots/mod-list.webp" width="1200" height="750" alt="Enabled and disabled mods shown together with their icons and versions" data-alt="模组列表中的项目图标、版本和启用状态" draggable="false">
-            <video width="1200" height="750" muted loop playsinline preload="none" aria-hidden="true"></video>
-          </a>
+          <button type="button" class="preview stage" aria-label="View Enabled and disabled mods shown together with their icons and versions" data-label="查看模组列表中的项目图标、版本和启用状态" data-view>
+            <canvas class="demo" width="8" height="5" aria-hidden="true"></canvas>
+          </button>
           <figcaption>
             <span class="clip-title sr-only" data-zh="模组列表">Installed mods</span>
-            <a href="assets/motion/mod-list.mp4" class="icon-link" data-view aria-label="Enlarge · Installed mods" data-label="放大 · 模组列表"><svg class="ico" aria-hidden="true"><use href="#expand"/></svg></a>
+            <button type="button" class="icon-link" data-view aria-label="Enlarge · Installed mods" data-label="放大 · 模组列表"><svg class="ico" aria-hidden="true"><use href="#expand"/></svg></button>
           </figcaption>
         </figure>
           <figure class="window" id="filter-mods" data-clip="filter-mods">
-          <a class="preview stage" href="assets/motion/filter-mods.mp4" data-view>
-            <img loading="lazy" src="assets/screenshots/create-results.webp" width="1200" height="750" alt="Create results in the English mod list" data-alt="英文模组列表中的 Create 搜索结果" draggable="false">
-            <video width="1200" height="750" muted loop playsinline preload="none" aria-hidden="true"></video>
-          </a>
+          <button type="button" class="preview stage" aria-label="View Create results in the English mod list" data-label="查看英文模组列表中的 Create 搜索结果" data-view>
+            <canvas class="demo" width="8" height="5" aria-hidden="true"></canvas>
+          </button>
           <figcaption>
             <span class="clip-title sr-only" data-zh="搜索与筛选">Search and filters</span>
-            <a href="assets/motion/filter-mods.mp4" class="icon-link" data-view aria-label="Enlarge · Search and filters" data-label="放大 · 搜索与筛选"><svg class="ico" aria-hidden="true"><use href="#expand"/></svg></a>
+            <button type="button" class="icon-link" data-view aria-label="Enlarge · Search and filters" data-label="放大 · 搜索与筛选"><svg class="ico" aria-hidden="true"><use href="#expand"/></svg></button>
           </figcaption>
         </figure>
           <figure class="window" id="preferences" data-clip="preferences">
-          <a class="preview stage" href="assets/motion/preferences.mp4" data-view>
-            <img loading="lazy" src="assets/screenshots/preferences.webp" width="1200" height="750" alt="Appearance, launch options and memory preferences" data-alt="外观、启动选项与内存设置" draggable="false">
-            <video width="1200" height="750" muted loop playsinline preload="none" aria-hidden="true"></video>
-          </a>
+          <button type="button" class="preview stage" aria-label="View Appearance, launch options and memory preferences" data-label="查看外观、启动选项与内存设置" data-view>
+            <canvas class="demo" width="8" height="5" aria-hidden="true"></canvas>
+          </button>
           <figcaption>
             <span class="clip-title sr-only" data-zh="启动器设置">Preferences</span>
-            <a href="assets/motion/preferences.mp4" class="icon-link" data-view aria-label="Enlarge · Preferences" data-label="放大 · 启动器设置"><svg class="ico" aria-hidden="true"><use href="#expand"/></svg></a>
+            <button type="button" class="icon-link" data-view aria-label="Enlarge · Preferences" data-label="放大 · 启动器设置"><svg class="ico" aria-hidden="true"><use href="#expand"/></svg></button>
           </figcaption>
         </figure>
           <figure class="window" id="themes" data-clip="themes">
-          <a class="preview stage" href="assets/motion/themes.mp4" data-view>
-            <img loading="lazy" src="assets/screenshots/themes.webp" width="1200" height="750" alt="Lumina settings in Dark mode" data-alt="深色主题下的启动器设置" draggable="false">
-            <video width="1200" height="750" muted loop playsinline preload="none" aria-hidden="true"></video>
-          </a>
+          <button type="button" class="preview stage" aria-label="View Lumina settings in Dark mode" data-label="查看深色主题下的启动器设置" data-view>
+            <canvas class="demo" width="8" height="5" aria-hidden="true"></canvas>
+          </button>
           <figcaption>
             <span class="clip-title sr-only" data-zh="主题">Themes</span>
-            <a href="assets/motion/themes.mp4" class="icon-link" data-view aria-label="Enlarge · Themes" data-label="放大 · 主题"><svg class="ico" aria-hidden="true"><use href="#expand"/></svg></a>
+            <button type="button" class="icon-link" data-view aria-label="Enlarge · Themes" data-label="放大 · 主题"><svg class="ico" aria-hidden="true"><use href="#expand"/></svg></button>
           </figcaption>
         </figure>
         </div>
@@ -227,13 +223,12 @@
           <a class="text-link" data-page href="blueprints.html"><span data-zh="预览 Create 与 Sable 蓝图">Explore Create and Sable</span><svg class="ico" aria-hidden="true"><use href="#up-right"/></svg></a>
         </div>
         <figure class="window" id="extension-install" data-clip="extensions">
-          <a class="preview stage" href="assets/motion/extensions.mp4" data-view>
-            <img loading="lazy" src="assets/screenshots/extensions.webp" width="1200" height="750" alt="Installing Create schematics from the plus menu" data-alt="从顶部加号安装机械动力蓝图库" draggable="false">
-            <video width="1200" height="750" muted loop playsinline preload="none" aria-hidden="true"></video>
-          </a>
+          <button type="button" class="preview stage" aria-label="View Installing Create schematics from the plus menu" data-label="查看从顶部加号安装机械动力蓝图库" data-view>
+            <canvas class="demo" width="8" height="5" aria-hidden="true"></canvas>
+          </button>
           <figcaption>
             <span class="clip-title sr-only" data-zh="安装插件">Install a plugin</span>
-            <a href="assets/motion/extensions.mp4" class="icon-link" data-view aria-label="Enlarge · Install a plugin" data-label="放大 · 安装插件"><svg class="ico" aria-hidden="true"><use href="#expand"/></svg></a>
+            <button type="button" class="icon-link" data-view aria-label="Enlarge · Install a plugin" data-label="放大 · 安装插件"><svg class="ico" aria-hidden="true"><use href="#expand"/></svg></button>
           </figcaption>
         </figure>
       </div>
@@ -248,7 +243,7 @@
   <footer class="separator">
     <div class="wrap">
       <div class="row">
-        <a class="brand" href="#top"><img src="assets/lumina.png" width="30" height="30" alt="">Lumina</a>
+        <a class="brand" href="#top"><img src="assets/brand/lumina.png" width="30" height="30" alt="">Lumina</a>
         <a class="text-link" href="https://github.com/J-Chou-911/Lumina-Launcher">GitHub <svg class="ico"><use href="#up-right"/></svg></a>
       </div>
       <p data-zh="Lumina 是独立项目，非 Minecraft 官方产品，未获 Mojang 或 Microsoft 批准，与两者均无关联。">Lumina is an independent project. It is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.</p>
@@ -257,12 +252,19 @@
   <dialog id="cinema" aria-labelledby="clip-name">
     <form method="dialog" class="row">
       <h3 id="clip-name"></h3>
-      <button class="icon-link" aria-label="Close" data-label="关闭" autofocus><svg class="ico"><use href="#close"/></svg></button>
+      <div class="viewer-actions">
+        <div class="themes" role="group" aria-label="Theme" data-label="主题">
+          <button type="button" data-mode="light" aria-label="Light" data-label="浅色" aria-pressed="true"><svg class="ico"><use href="#sun"/></svg></button>
+          <button type="button" data-mode="dark" aria-label="Dark" data-label="深色" aria-pressed="false"><svg class="ico"><use href="#moon"/></svg></button>
+          <button type="button" data-mode="oled" aria-label="OLED Black" data-label="OLED 纯黑" aria-pressed="false"><svg class="ico"><use href="#black"/></svg></button>
+        </div>
+        <button class="icon-link" aria-label="Close" data-label="关闭" autofocus><svg class="ico"><use href="#close"/></svg></button>
+      </div>
     </form>
-    <video id="film" controls loop playsinline muted></video>
-    <div class="film-links">
-      <a id="still" href="assets/screenshots/instances.webp" data-zh="看原图">Full-size still</a>
-      <a id="film-link" href="assets/motion/instances.mp4" data-zh="打开原视频">Original video</a>
+    <canvas id="film" class="demo" width="8" height="5" role="img" aria-labelledby="clip-name"></canvas>
+    <div class="slider controls">
+      <button type="button" id="film-play" class="play" aria-label="Play"><svg class="ico"><use href="#play-icon"/></svg></button>
+      <input type="range" min="0" max="1000" step="1" value="0" id="position" aria-label="Animation progress" data-label="演示进度">
     </div>
   </dialog>
 </body>

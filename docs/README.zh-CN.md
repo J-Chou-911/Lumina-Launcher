@@ -1,4 +1,4 @@
-[![Lumina 启动器的浅色与深色主窗口](../assets/cover.png)](https://j-chou-911.github.io/Lumina-Launcher/?lang=zh-CN)
+[![Lumina 启动器的浅色与深色主窗口](../assets/brand/cover.png)](https://j-chou-911.github.io/Lumina-Launcher/?lang=zh-CN)
 
 <p align="center">
   <a href="https://j-chou-911.github.io/Lumina-Launcher/?lang=zh-CN"><strong>官网</strong></a> &nbsp;·&nbsp;
@@ -50,6 +50,6 @@
 
 ---
 
-本仓库存放官网、文档与演示素材。启动器源码及安装包暂未公开。
+本仓库存放官网、[测试数据](measurements/)和[网页演示](../assets/demo/)。启动器源码及安装包暂未公开。
 
 Lumina 是独立项目，非 Minecraft 官方产品，未获 Mojang 或 Microsoft 批准，与两者均无关联。

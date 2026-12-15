@@ -1,4 +1,4 @@
-[![Lumina Launcher for Windows in Light and Dark themes](assets/cover.png)](https://j-chou-911.github.io/Lumina-Launcher/?lang=en)
+[![Lumina Launcher for Windows in Light and Dark themes](assets/brand/cover.png)](https://j-chou-911.github.io/Lumina-Launcher/?lang=en)
 
 <p align="center">
   <a href="https://j-chou-911.github.io/Lumina-Launcher/?lang=en"><strong>Website</strong></a> &nbsp;·&nbsp;
@@ -50,6 +50,6 @@ Every launch requires an online entitlement check and a matching player profile.
 
 ---
 
-This repository hosts the website, documentation and demo media. Launcher source and builds remain private.
+This repository contains the website, [measurements](docs/measurements/) and [web demos](assets/demo/). The launcher source and builds are private.
 
 Lumina is an independent project. It is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.

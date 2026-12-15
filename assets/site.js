@@ -36,11 +36,11 @@
     if (!settings.get("theme")) pickTheme(dark.matches ? "dark" : "light");
   });
 
-  const intro = get("#intro-video");
+  const intro = get("#intro-demo");
   const introButton = get("#intro-play");
   const cinema = get("#cinema");
   const film = get("#film");
-  const progress = get(".timeline div");
+  const progress = get(".timeline span");
   const slider = get("#layer");
   const layers = get("#layer-image");
   const layerButton = get("#layer-play");
@@ -69,7 +69,7 @@
     button.querySelector("use").setAttribute("href", playing ? "#pause-icon" : "#play-icon");
   }
   function refreshControls() {
-    playbackLabel(introButton, activePreview?.video === intro, pluginPage ? t("Sable preview", "Sable 预览") : t("launcher tour", "启动器演示"));
+    playbackLabel(introButton, activePreview?.canvas === intro, pluginPage ? t("Sable preview", "Sable 预览") : t("launcher tour", "启动器演示"));
     if (layerButton) playbackLabel(layerButton, layerPlaying, t("layers", "分层演示"));
   }
   function setLanguage() {
@@ -87,6 +87,7 @@
     refreshControls();
     if (slider) describeLayer();
     if (model) describeModel();
+    updateFilm();
     const notes = get("[data-notes]");
     if (notes) notes.hash = chinese ? "简体中文" : "";
   }
@@ -100,23 +101,40 @@
     }
   });
 
-  // All previews stay on their still images until someone points at one.
-  // On touchscreens the picture toggles playback and the expand button opens the player.
-  const previews = all(".preview").map(link => ({
-    link, video: link.querySelector("video"), lastInput: null, intent: null
-  }));
-  const hero = previews.find(p => p.video === intro);
+  // All controls share the same native display lists, including the enlarged view.
+  const filmPlay = get("#film-play");
+  const position = get("#position");
+  const updateFilm = () => playbackLabel(filmPlay, player.playing, t("demo", "演示"));
+  const player = new LuminaDemo(film, fraction => {
+    position.value = String(Math.round(fraction * 1000));
+    position.style.setProperty("--pos", (fraction * 100) + "%");
+  });
+  const previews = all(".preview").map(link => {
+    const canvas = link.querySelector("canvas");
+    const onTime = canvas === intro ? value => {
+      progress.style.transform = "scaleX(" + value + ")";
+    } : null;
+    return {link, canvas, player: new LuminaDemo(canvas, onTime), lastInput: null, intent: null};
+  });
+  const hero = previews.find(p => p.canvas === intro);
+  const lazy = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const item = previews.find(p => p.link === entry.target);
+      if (!item.player.playing) item.player.poster();
+      lazy.unobserve(item.link);
+    }
+  }, {rootMargin: "220px"});
 
   function stopPreview(item = activePreview) {
     if (!item || item !== activePreview) return;
     activePreview = null;
     item.intent = null;
-    item.video.pause();
-    if (item.video.readyState >= 1) item.video.currentTime = 0;
+    item.player.pause();
+    item.player.poster();
     item.link.classList.remove("playing");
     refreshControls();
   }
-
   function startPreview(item, intent) {
     if (cinema.open || document.hidden) return;
     if (item === activePreview) {
@@ -126,92 +144,97 @@
     stopPreview();
     activePreview = item;
     item.intent = intent;
-    const video = item.video;
-    video.muted = true;
-    if (!video.getAttribute("src")) video.src = item.link.href;
-    video.play().catch(() => {
-      if (item === activePreview && video.paused) stopPreview(item);
-    });
+    item.player.play(0);
     refreshControls();
   }
-
   function togglePreview(item) {
     if (activePreview === item) stopPreview(item);
     else startPreview(item, "explicit");
   }
-
   for (const item of previews) {
-    const {link, video} = item;
-    link.addEventListener("pointerenter", e => {
-      if (e.pointerType !== "touch" && hover.matches && !e.buttons && activePreview !== item) {
+    const {link, canvas} = item;
+    if (item === hero) item.player.poster();
+    else lazy.observe(link);
+    link.addEventListener("pointerenter", event => {
+      if (event.pointerType !== "touch" && hover.matches && !event.buttons && activePreview !== item) {
         startPreview(item, "hover");
       }
     });
     link.addEventListener("pointerleave", () => {
       if (item.intent === "hover") stopPreview(item);
     });
-    link.addEventListener("pointerdown", e => { item.lastInput = e.pointerType; });
-    link.addEventListener("keydown", e => {
+    link.addEventListener("pointerdown", event => { item.lastInput = event.pointerType; });
+    link.addEventListener("keydown", event => {
       item.lastInput = "keyboard";
-      if (e.code === "Space") {
-        e.preventDefault();
-        if (!e.repeat) togglePreview(item);
+      if (event.code === "Space") {
+        event.preventDefault();
+        if (!event.repeat) togglePreview(item);
       }
     });
-    link.addEventListener("click", e => {
-      if (e.detail && (e.pointerType === "touch" || item.lastInput === "touch")) {
-        e.preventDefault();
+    link.addEventListener("click", event => {
+      if (event.detail && (event.pointerType === "touch" || item.lastInput === "touch")) {
+        event.preventDefault();
         togglePreview(item);
       }
     });
     link.addEventListener("blur", () => {
       if (item.lastInput === "keyboard") stopPreview(item);
     });
-    video.addEventListener("playing", () => {
-      if (item === activePreview) link.classList.add("playing");
-      else video.pause();
+    canvas.addEventListener("demoplay", () => {
+      if (activePreview === item) link.classList.add("playing");
     });
-    video.addEventListener("error", () => stopPreview(item));
+    canvas.addEventListener("demoerror", () => stopPreview(item));
   }
+
   introButton.addEventListener("click", () => togglePreview(hero));
-  intro.addEventListener("timeupdate", () => {
-    progress.style.transform = "scaleX(" + (intro.currentTime / intro.duration || 0) + ")";
-  });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
       stopPreview();
       stopLayers();
-      film.pause();
+      player.pause();
+      updateFilm();
     }
   });
-  if (typeof cinema.showModal === "function") {
-    for (const link of all("[data-view]")) link.addEventListener("click", event => {
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-      event.preventDefault();
-      const clip = link.closest("[data-clip]");
-      const name = clip.querySelector(".clip-title").textContent;
-      const preview = clip.querySelector("video");
-      const time = preview === activePreview?.video ? preview.currentTime : 0;
-      stopPreview();
-      stopLayers();
-      get("#clip-name").textContent = film.ariaLabel = name;
-      film.poster = get("#still").href = clip.querySelector("img").src;
-      film.src = get("#film-link").href = link.href;
-      film.currentTime = time;
-      cinema.showModal();
-      film.play().catch(() => {});
-    });
-    cinema.addEventListener("click", event => {
-      if (event.target !== cinema) return;
-      const r = cinema.getBoundingClientRect();
-      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) cinema.close();
-    });
-    cinema.addEventListener("close", () => {
-      film.pause();
-      film.removeAttribute("src");
-      film.load();
-    });
+
+  for (const link of all("[data-view]")) link.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button !== 0) return;
+    event.preventDefault();
+    const clip = link.closest("[data-clip]");
+    const preview = previews.find(p => clip.contains(p.link));
+    const time = preview.player.time;
+    stopPreview();
+    stopLayers();
+    get("#clip-name").textContent = clip.querySelector(".clip-title").textContent;
+    player.reset(clip.dataset.clip);
+    cinema.showModal();
+    player.play(time);
+    updateFilm();
+  });
+  function toggleFilm() {
+    if (player.playing) player.pause();
+    else player.play();
+    updateFilm();
   }
+  filmPlay.addEventListener("click", toggleFilm);
+  film.addEventListener("click", toggleFilm);
+  film.addEventListener("demoerror", updateFilm);
+  position.addEventListener("input", () => player.seek(Number(position.value) / 1000));
+  cinema.addEventListener("keydown", event => {
+    if (event.code === "Space" && event.target === position) {
+      event.preventDefault();
+      toggleFilm();
+    }
+  });
+  cinema.addEventListener("click", event => {
+    if (event.target !== cinema) return;
+    const r = cinema.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) cinema.close();
+  });
+  cinema.addEventListener("close", () => {
+    player.reset(null);
+    position.value = "0";
+    position.style.setProperty("--pos", "0%");
+  });
 
   // Count non-air schematic entries in each Y slice. The viewer is cumulative.
   const perLayer = [353, 296, 291, 277, 291, 293, 280, 286, 287, 298];
@@ -226,7 +249,7 @@
   function loadLayer(n) {
     if (frames.has(n)) return frames.get(n);
     const img = new Image();
-    img.src = "assets/layers/layer-" + String(n).padStart(2, "0") + ".webp";
+    img.src = "assets/blueprints/layers/layer-" + String(n).padStart(2, "0") + ".webp";
     const ready = img.decode().then(() => img).catch(() => {
       frames.delete(n);
       return null;
@@ -312,7 +335,7 @@
       get(".orbit .error").hidden = true;
       spin.setAttribute("aria-busy", "true");
       const sheet = new Image();
-      sheet.src = "assets/sable/" + next + ".webp";
+      sheet.src = "assets/blueprints/sable/" + next + ".webp";
       try {
         await sheet.decode();
         if (id !== loadId) return;
