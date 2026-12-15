@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#faf8f5">
 <style>
 *{box-sizing:border-box}
-:root{--ink:#241e19;--faint:#685e55;--hot:#b83c08;--paper:#faf8f5;--line:#e3dcd3;--white:#fff}
+:root{--paper:#faf8f5;--line:#e3dcd3;--white:#fff}
 body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 system-ui,"Segoe UI","Microsoft YaHei",sans-serif}
-.wrap{max-width:1176px;padding:0 clamp(20px,5vw,60px);margin:auto}
+.wrap{max-width:1272px;padding:0 clamp(20px,5vw,60px);margin:auto}
 a{color:inherit;text-decoration:none}a:hover{color:var(--hot)}button,a,label{touch-action:manipulation}
 button{font:inherit;color:inherit;border:0;background:transparent;cursor:pointer;padding:6px}
 a:focus-visible,button:focus-visible,input:focus-visible+label{outline:3px solid var(--hot);outline-offset:4px}
@@ -19,23 +19,30 @@ header{min-height:76px;border-bottom:1px solid var(--line)}
 .brand{font-weight:800;font-size:22px;letter-spacing:-.8px;display:inline-flex;align-items:center;gap:10px}
 .brand svg{width:26px;color:var(--hot)}
 nav{font-size:14px;font-weight:600}nav a{border-left:1px solid var(--line);padding-left:22px}
-.hero{display:grid;grid-template-columns:minmax(0, .91fr) minmax(0,1.22fr);align-items:center;gap:clamp(32px,5vw,72px);padding:clamp(45px,7vw,88px) 0}
+.hero{display:grid;grid-template-columns:minmax(0, .78fr) minmax(0,1.35fr);align-items:center;gap:clamp(24px,4vw,54px);padding:clamp(36px,5vw,66px) 0}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--hot);margin:0}
 h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(58px,7vw,88px);letter-spacing:-.065em;line-height:1.12;margin:10px 0 18px}
 h1 span{color:var(--hot)}h2{font-size:clamp(23px,3vw,31px);letter-spacing:-.035em;line-height:1.22}
 .lead{font-size:clamp(18px,2vw,21px);line-height:1.5;color:var(--faint);text-wrap:pretty}
 .status{display:flex;gap:10px;align-items:center;margin-top:25px;font-size:14px;font-weight:600}
-.status i{display:block;width:8px;height:8px;background:#ce470c;border-radius:50%;margin:4px;box-shadow:0 0 0 4px #ce470c18}
+.status i{display:block;width:8px;height:8px;border-radius:50%;margin:4px;box-shadow:0 0 0 4px #ce470c18}
 figure{background:var(--white);border:1px solid var(--line);border-radius:19px;overflow:hidden;box-shadow:0 14px 40px #5929110a}
-.bar,.tools{padding:13px 18px;font-size:13px;gap:8px}.bar{font-weight:650}.bar b{color:var(--hot);font-size:11px;letter-spacing:1px}
-.scene{display:grid;place-items:center;background:radial-gradient(circle,#ded5cb .85px,transparent 1px) 0 0/17px 17px,#fbf9f6;border-block:1px solid var(--line);aspect-ratio:2.18;overflow:hidden}
-.scene img{grid-area:1/1;width:100%;height:auto;display:block;transform:scale(1.27);filter:drop-shadow(0 10px 7px #3b190b14)}
-.scene img+img{display:none}figure:has(#drive:checked) .scene img:first-child{display:none}figure:has(#drive:checked) .scene img+img{display:block}
+.bar,.tools{padding:13px 18px;font-size:13px;gap:8px}.bar{font-weight:650}
+.scene{border-block:1px solid var(--line);background:#fff}
+.scene img{width:100%;height:auto;display:block}
+.scene a{cursor:zoom-in;display:none}
+.scene a:focus-visible{outline-offset:-3px}
+.scene a:first-child,figure:has(#warehouse:checked) .scene a:nth-child(2),figure:has(#cms:checked) .scene a:nth-child(3){display:block}
+figure:has(input:not(#chassis):checked) .scene a:first-child{display:none}
+#original{color:var(--hot);font-weight:500}
+#counter{font-variant-numeric:tabular-nums}
 .tools{color:var(--faint);font-size:12px;flex-wrap:wrap}
 .choice{position:relative;gap:4px}.choice input{position:absolute;width:1px;height:1px;opacity:0}
 label{font-weight:600;cursor:pointer;border-radius:7px;padding:6px 11px;color:var(--ink);font-size:13px}
-label:hover{background:var(--paper)}input:checked+label{background:#fbe9df;color:var(--hot)}
-.flow{border-top:1px solid var(--line);padding:40px 0 48px}
+label:hover{background:var(--paper)}input:checked+label{color:var(--hot)}
+#screenshots{min-width:0}
+@media(max-width:460px){#counter{display:none}.choice{width:100%;justify-content:space-evenly}}
+.flow{padding:16px 0 44px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:29px}
 .grid h3{font-size:18px;letter-spacing:-.4px;line-height:1.35;margin-bottom:9px}
 .grid svg{height:25px;width:25px;color:var(--hot);margin:0 0 12px}
@@ -46,62 +53,100 @@ footer{padding:32px 0 40px;color:var(--faint);font-size:12px;align-items:flex-st
 [lang="en"] [data-zh],[lang="zh-CN"] [data-en]{display:none}
 @media(max-width:800px){.hero,.integration{grid-template-columns:1fr}.hero{gap:32px}.grid{grid-template-columns:1fr;gap:26px}.grid article{display:grid;grid-template-columns:30px 1fr;gap:5px 10px}.grid svg{grid-row:1/3}.grid h3{margin-bottom:0}.integration{gap:12px}.lead{max-width:34em}}
 @media(max-width:500px){header{min-height:64px}nav{gap:8px}nav a{padding-left:13px}.brand{font-size:20px;gap:6px}.tools,.bar{padding:11px 12px}.tools{font-size:11px}.tools label{padding:7px}.flow{padding:32px 0}footer{flex-wrap:wrap}.hero{padding:36px 0}}
+
+:root{--ink:#211c16;--faint:#57504a;--hot:#c2410c;--selected:#fbe9df;--speed:3.1s;--ease:cubic-bezier(.22,.62,.26,1)}
+:root[data-theme="dark"]{--paper:#0e0d0b;--ink:#edeae5;--faint:#b0aaa1;--hot:#e89065;--white:#161412;--line:#373129;--selected:#3a261b;--speed:.98s;--ease:ease-in-out}
+:root[data-theme="oled"]{--paper:#000;--ink:#f5f2ed;--faint:#b6b0a7;--hot:#d98358;--white:#0b0a09;--line:#2a251f;--selected:#331c11;--speed:.98s;--ease:ease-in-out}
+html.ready :is(body,header,nav a,figure,.scene,.eyebrow,.lead,.status i,.tools,#original,.brand svg,h1 span,.grid svg,.grid p,.integration,.integration p,.metrics,.metrics span,details,summary,footer,footer a,.flow,.modes){
+transition-property:background-color,border-color,color,opacity;transition-duration:var(--speed);transition-timing-function:var(--ease)}
+input:checked+label{background-color:var(--selected)}
+@media(prefers-reduced-motion:no-preference){label{transition:background-color .16s,color .16s}}
+.status i{background-color:var(--hot)}
+.modes{display:flex;gap:2px;padding:3px;border-radius:11px;background:var(--white);border:1px solid var(--line)}
+.modes button{color:var(--faint);min-width:34px;border-radius:7px;display:grid;place-items:center;transition:background-color .25s,color .25s}
+.modes button[aria-pressed=true]{color:var(--hot);background:var(--selected)}
+.modes svg{width:18px;height:18px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;border-block:1px solid var(--line);padding:25px 0}
+.metrics strong{display:block;font-size:clamp(27px,3vw,36px);font-weight:650;line-height:1.25;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.metrics small{font-size:58%;font-weight:500;letter-spacing:0}
+.metrics span,details{font-size:14px;color:var(--faint)}
+details{margin:13px 0 24px;max-width:88ch}
+summary{cursor:pointer;color:var(--hot);font-size:13px;font-weight:600;width:fit-content}
+details p{margin-top:9px}.grid article{min-width:0}.grid{row-gap:30px}
+.integration+.integration{margin-top:16px}
+@media(max-width:800px){.metrics{grid-template-columns:repeat(2,1fr)}.grid{row-gap:24px}.hero{gap:25px}.metrics span{display:block;font-size:13px}}
+@media(max-width:550px){header{flex-wrap:wrap;gap:10px;padding:11px 0}nav{gap:6px}.modes{padding:2px}.modes button{min-width:28px;padding:5px}nav a{padding-left:8px}nav{font-size:13px}.modes svg{width:16px;height:16px}.brand svg{width:22px}}
+@media(max-width:400px){.brand{font-size:19px}.brand svg{display:none}header{gap:4px}nav{gap:2px;font-size:12px}.modes button{min-width:24px;padding:4px}.modes svg{width:14px;height:14px}.status{font-size:13px}.tools{gap:5px}.tools label{font-size:12px}}
+@media(prefers-reduced-motion:reduce){:root{--speed:0s!important}.modes button{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
 <div class="brand"><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M3 2h7v17h15v3l-4 4H3zM19 2l1.9 5.1L26 9l-5.1 1.9L19 16l-1.9-5.1L12 9l5.1-1.9z"/></svg>Lumina</div>
-<nav><button type="button" id="lang" hidden><span data-en lang="zh-CN">简体中文</span><span data-zh lang="en">English</span></button><a href="https://github.com/J-Chou-911/Lumina-Launcher">GitHub ↗</a></nav>
+<nav><div class="modes" role="group" aria-label="Theme">
+<button type="button" aria-pressed="true" title="Light · 浅色" aria-label="Light · 浅色" data-mode="light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+<button type="button" aria-pressed="false" title="Dark · 深色" aria-label="Dark · 深色" data-mode="dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 13.7A9 9 0 0 1 10.3 3.2 9 9 0 1 0 20.8 13.7z"/></svg></button>
+<button type="button" aria-pressed="false" title="OLED Black · 纯黑" aria-label="OLED Black · 纯黑" data-mode="oled"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3c1 6 2 8 8 9-6 1-7 3-8 9-1-6-2-8-8-9 6-1 7-3 8-9zM19 2v6m-3-3h6"/></svg></button>
+</div><button type="button" id="lang" hidden><span data-en lang="zh-CN">简体中文</span><span data-zh lang="en">English</span></button><a href="https://github.com/J-Chou-911/Lumina-Launcher">GitHub ↗</a></nav>
 </header>
 <main>
 <section class="hero">
 <div>
 <p class="eyebrow">Minecraft Java Edition · Windows</p>
 <h1>Lumina<span>.</span></h1>
-<p class="lead" data-en>Keep each modpack in its own space. Switch between worlds, mods and Java versions without disturbing your other setups.</p>
-<p class="lead" data-zh>每个整合包都有独立的空间。切换世界、模组和 Java 版本，其他实例的配置依然如初。</p>
+<p class="lead" data-en>A lightweight launcher for modded Minecraft. Compare mods side by side, manage separate worlds and preview Create schematics in 3D before launching the game.</p>
+<p class="lead" data-zh>为模组玩家打造的轻量启动器。对照查找模组，独立管理整合包，进入游戏前就能逐层查看机械动力蓝图。</p>
 <p class="status"><i></i><span data-en>Private beta in preparation · Always free</span><span data-zh>小范围内测筹备中 · 永久免费</span></p>
 </div>
-<figure>
-<figcaption class="bar"><span data-en>Create schematic preview</span><span data-zh>机械动力蓝图预览</span><b>3D</b></figcaption>
+<figure id="screenshots">
+<figcaption class="bar"><span data-en>Create schematics</span><span data-zh>机械动力蓝图</span><a id="original" href="chassis.png" target="_blank" rel="noopener"><span data-en>Full size ↗</span><span data-zh>查看原图 ↗</span></a></figcaption>
 <div class="scene">
-<img src="rig-belt.png" alt="A sloped Create conveyor with connected belts" width="960" height="432">
-<img src="rig-drive.png" alt="A sample assembly of pipes, casings and mechanical components" width="960" height="432">
+<a href="chassis.png" target="_blank" rel="noopener"><img src="chassis.png" alt="The English Lumina schematic library showing 911的丐版越野车底盘--第二代fix, an off-road chassis with 67 blocks and two entities" width="1160" height="730" fetchpriority="high"></a>
+<a href="warehouse.png" target="_blank" rel="noopener"><img src="warehouse.png" alt="A 3D preview of 911的急急仓库第二代--包壳 with a layer slider and material controls" width="1160" height="730"></a>
+<a href="cms.png" target="_blank" rel="noopener"><img src="cms.png" alt="The CMS catalog in Lumina, showing 555刷铁机 9600铁锭/h by 涵涵子 and files for different Minecraft versions" width="1160" height="730"></a>
 </div>
-<div class="tools"><div class="choice" role="radiogroup" aria-label="Model">
-<input type="radio" name="model" id="belt" checked><label for="belt"><span data-en>Conveyor</span><span data-zh>传送带</span></label>
-<input type="radio" name="model" id="drive"><label for="drive"><span data-en>Components</span><span data-zh>传动组件</span></label>
-</div><span data-en>Rendered in Lumina</span><span data-zh>Lumina 实际渲染</span></div>
+<div class="tools"><div class="choice" role="radiogroup" aria-label="Screenshots">
+<input type="radio" name="preview" id="chassis" checked><label for="chassis"><span data-en>Chassis</span><span data-zh>越野车底盘</span></label>
+<input type="radio" name="preview" id="warehouse"><label for="warehouse"><span data-en>Warehouse</span><span data-zh>仓库</span></label>
+<input type="radio" name="preview" id="cms"><label for="cms"><span data-en>CMS</span><span data-zh>CMS 蓝图站</span></label>
+</div><span id="counter" aria-live="polite">1 / 3</span></div>
 </figure>
+</section>
+<section id="measurements" aria-label="Windows benchmarks">
+<div class="metrics">
+<div><strong>27.8 <small>MiB</small></strong><span data-en>Launcher working set</span><span data-zh>启动器工作集</span></div>
+<div><strong>112 <small>ms</small></strong><span data-en>5 Java runtimes found</span><span data-zh>识别 5 套 Java</span></div>
+<div><strong>47 <small>ms</small></strong><span data-en>Launcher window ready</span><span data-zh>启动器窗口就绪</span></div>
+<div><strong>19.8 <small>MiB</small></strong><span data-en>Standalone executable</span><span data-zh>独立主程序体积</span></div>
+</div>
+<details>
+<summary><span data-en>Local test conditions and results</span><span data-zh>查看本机实测条件与结果</span></summary>
+<p data-en>Medians from nine runs on one Windows PC. With an empty profile and no game running, the launcher window was responsive in 47 ms. About 550 ms later its working set was 27.81 MiB, including shared pages. Private memory was 8.45 MiB. The 19.76 MiB executable excludes optional extensions.</p><p data-zh>同一台 Windows 电脑上各测 9 次，取中位数。使用空配置，未运行游戏。启动器窗口在 47 毫秒后就绪，约 550 毫秒后测得工作集 27.81 MiB（含共享页），私有内存 8.45 MiB。主程序 19.76 MiB，不含可选扩展。</p>
+<p data-en>The Java scanner found five runtimes in 112 ms with an empty detection cache and 108 ms on repeat scans. It checks known locations across fixed drives and uses NTFS file records when permitted. These timings cover the scan itself, not an exhaustive read of every file. Hardware, permissions, installed mods and active downloads can change results.</p><p data-zh>Java 扫描模块在空探测缓存下识别 5 套运行时耗时 112 毫秒，复扫 108 毫秒。扫描覆盖各固定盘的常见路径，权限允许时可利用 NTFS 文件记录。计时仅含探测过程，未逐个读取所有文件。硬件、权限、已装模组及下载任务都会影响结果。</p>
+</details>
 </section>
 <section class="flow">
 <h2 data-en>Inside the launcher</h2><h2 data-zh>启动器功能</h2>
 <div class="grid">
-<article>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
-<h3 data-en>Separate instances</h3><h3 data-zh>独立实例</h3>
-<p data-en>Try a new mod loader without moving your saves. Each instance can use its own game folder, Java runtime and memory settings.</p>
-<p data-zh>试用新的模组加载器，无需移动旧存档。每个实例都能独立设置游戏目录、Java 运行时和内存分配。</p>
-</article>
-<article>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg>
-<h3 data-en>Mod management</h3><h3 data-zh>模组管理</h3>
-<p data-en>Check installed versions and disable individual mods. If a pack fails to launch, review missing dependencies and version conflicts.</p>
-<p data-zh>查看已装版本，单独启用或禁用模组。整合包启动失败时，查看缺失依赖和版本冲突的线索。</p>
-</article>
-<article>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l6-2 6 2 6-2v18l-6 2-6-2-6 2zM9 2v18M15 4v18"/></svg>
-<h3 data-en>Create schematics</h3><h3 data-zh>机械动力蓝图</h3>
-<p data-en>Rotate a build, inspect a single layer and check its materials before importing it. This optional tool approximates some add-on blocks.</p>
-<p data-zh>通过可选的蓝图工具旋转模型、逐层查看结构，导入前就能核对材料清单。部分附属方块采用近似模型。</p>
-</article>
+<article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM12 4v16M6 9h3m-3 4h3m6-4h3m-3 4h2"/></svg><h3 data-en>Compare side by side</h3><h3 data-zh>左右对照管理</h3><p data-en>Manage installed mods on the left while searching and downloading from Modrinth and CurseForge on the right. Filter by game version and loader. CurseForge access requires authorization.</p><p data-zh>左侧管理已装模组，右侧按实例版本和加载器检索和下载 Modrinth 与 CurseForge 资源。CurseForge 联网功能需授权。</p></article>
+<article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 2.6 6.4M3 5v7h7M12 7v5l3 2"/></svg><h3 data-en>Pick a version</h3><h3 data-zh>自由切换版本</h3><p data-en>Update several mods together or go back to an older compatible release. Open the original project or its MC百科 entry when a match is available.</p><p data-zh>批量更新模组，或切换至兼容的历史版本。已匹配的条目可直达原项目页与 MC 百科。</p></article>
+<article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v10m-3-3 3 3 3-3m4-7v10m-3-3 3 3 3-3m4-7v10m-3-3 3 3 3-3M3 19h18"/></svg><h3 data-en>Download in parallel</h3><h3 data-zh>并发与分片下载</h3><p data-en>Lumina compares routes, downloads multiple files at once and can resume interrupted transfers. Large files are split into parallel requests when the server supports it.</p><p data-zh>自动优选线路，多文件并行下载。服务器支持时，大文件可以分片传输，中断后从已有进度继续。</p></article>
+<article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg><h3 data-en>Export a modpack</h3><h3 data-zh>双格式导出</h3><p data-en>Build a CurseForge ZIP or Modrinth .mrpack from selected files. Reference matched downloads in the manifest and review local overrides before sharing.</p><p data-zh>按需选择文件，导出 CurseForge 清单 ZIP 或 Modrinth .mrpack。匹配到的资源可写入清单，分享前请核对本地覆盖文件的授权。</p></article>
+<article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><h3 data-en>Separate instances</h3><h3 data-zh>独立实例</h3><p data-en>Set Java, memory and a game folder for each instance. If a pack fails to launch, check the diagnostics for missing dependencies and version conflicts.</p><p data-zh>为每个实例设置游戏目录、Java 和内存。整合包启动失败时，查看缺失依赖与版本冲突的线索。</p></article>
+<article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 2v20M16 8v8M19 11v2"/></svg><h3 data-en>A gentler change of light</h3><h3 data-zh>柔和切换主题</h3><p data-en>Try Light, Dark and OLED Black at the top of this page. In Lumina, controls and backgrounds fade together, with a slower transition back to Light. You can also follow Windows.</p><p data-zh>在页顶试试浅色、深色与 OLED 纯黑。启动器让控件与背景同步过渡，切回浅色时逐渐提亮，也能跟随 Windows 设置。</p></article>
 </div>
 </section>
 <section class="integration">
-<div><div class="eyebrow" data-en>Planned integration</div><div class="eyebrow" data-zh>计划接入</div><h2>CurseForge</h2></div>
-<p data-en>We plan to help players find compatible mods and install modpacks from their manifests. The integration would credit creators, link to original project pages and use authorized downloads only where authors allow third-party distribution.</p>
-<p data-zh>我们计划让玩家按实例版本查找兼容模组，并根据清单安装整合包。接入后会标注作者、链接到项目原页，并仅在作者允许第三方分发时通过授权渠道下载。</p>
+<div><span class="eyebrow" data-en>Everything is a plugin</span><span class="eyebrow" data-zh>一切皆插件</span><h2 data-en>Create schematics</h2><h2 data-zh>机械动力蓝图</h2></div>
+<div>
+<p data-en>The first extension, now in development, loads inside Lumina on demand. Browse local builds or the CMS catalog, rotate a schematic, inspect individual layers and check the materials before sending it to an instance.</p><p data-zh>首个开发中的扩展在 Lumina 内按需加载。集中管理本地与实例蓝图，检索 CMS 蓝图站，旋转、缩放、逐层查看结构，核对材料清单后即可添加到指定实例。</p>
+<p style="margin-top:12px" data-en>Sable previews and conversion of supported Create fields between 1.20.1 and 1.21.1 are in development. Conversion works on a copy. Repairing missing logistics channels, redstone frequencies or filters needs a matching reference. Some add-on models are approximate.</p><p style="margin-top:12px" data-zh>支持 Sable 结构预览，部分字段可在副本上完成 1.20.1 与 1.21.1 之间的转换。修复缺失的物流频道、红石频率或过滤信息需要匹配的参考蓝图。部分附属模型采用近似显示。</p>
+</div>
+</section>
+<section class="integration">
+<div><div class="eyebrow" data-en>Access status</div><div class="eyebrow" data-zh>接入状态</div><h2>CurseForge</h2></div>
+<p data-en>Lumina includes a CurseForge integration but does not yet have a dedicated API key. Search and downloads need authorized access. The plan for the beta is to credit creators, link to their projects and use authorized downloads only where authors allow third-party distribution.</p><p data-zh>Lumina 已开发 CurseForge 接入功能，尚未取得专用 API 密钥。检索和下载需要有效授权。内测接入计划会标注作者、链接到原项目，并仅在作者允许第三方分发时通过授权渠道下载。</p>
 </section>
 </main>
 <footer>
@@ -111,15 +156,32 @@ footer{padding:32px 0 40px;color:var(--faint);font-size:12px;align-items:flex-st
 </footer>
 </div>
 <script>
+const root = document.documentElement;
+const modes = [...document.querySelectorAll('[data-mode]')];
+function chooseTheme(mode) {
+  root.dataset.theme = mode;
+  modes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
+}
+chooseTheme(matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+modes.forEach(button => button.onclick = () => { root.classList.add('ready'); chooseTheme(button.dataset.mode); });
+const picks = [...document.querySelectorAll('input[name=preview]')];
+function showPreview() {
+  const i = picks.findIndex(p => p.checked);
+  document.getElementById('original').href = document.querySelectorAll('.scene a')[i].href;
+  document.getElementById('counter').textContent = (i + 1) + ' / ' + picks.length;
+}
+picks.forEach(p => p.onchange = showPreview);
+window.addEventListener('pageshow', showPreview);
 const toggle = document.getElementById('lang');
 toggle.hidden = false;
 function language(zh) {
   document.documentElement.lang = zh ? 'zh-CN' : 'en';
-  document.querySelector('.choice').setAttribute('aria-label', zh ? '预览模型' : 'Model');
+  document.querySelector('.modes').setAttribute('aria-label', zh ? '主题' : 'Theme');
+  document.querySelector('.choice').setAttribute('aria-label', zh ? '界面截图' : 'Screenshots');
   document.querySelector('#lang').setAttribute('aria-label', zh ? 'English' : '简体中文');
   document.querySelectorAll('.scene img').forEach((img,i) => {
     if (!img.dataset.alt) img.dataset.alt = img.alt;
-    img.alt = zh ? ['两端相连的机械动力斜向传送带','流体管道、机壳及传动组件'][i] : img.dataset.alt;
+    img.alt = zh ? ['英文界面预览「911的丐版越野车底盘--第二代fix」，共 67 个方块和 2 个实体','仓库蓝图「911的急急仓库第二代--包壳」和分层滑块','CMS 蓝图站中涵涵子的「555刷铁机 9600铁锭/h」及不同版本的附件'][i] : img.dataset.alt;
   });
 }
 toggle.onclick = () => language(document.documentElement.lang === 'en');
