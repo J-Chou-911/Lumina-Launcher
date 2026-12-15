@@ -46,7 +46,7 @@ Instance management works while signed out. Playing requires a personal Microsof
 
 Every launch requires an online entitlement check and a matching player profile. Offline and third-party accounts are unsupported.
 
-**API status** · App registered and access requested. Approval and end-to-end game launch testing are pending.
+**API status** · The batch that included Lumina’s App ID was approved. Sign-in and game launch still need to be tested with a real account.
 
 ---
 
