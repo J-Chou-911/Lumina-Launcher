@@ -1,0 +1,367 @@
+"use strict";
+
+(() => {
+  const doc = document.documentElement;
+  const get = selector => document.querySelector(selector);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const hover = matchMedia("(any-hover: hover)");
+  const dark = matchMedia("(prefers-color-scheme: dark)");
+  const query = new URLSearchParams(location.search);
+  const settings = {
+    get(key) {
+      try { return localStorage.getItem("lumina-" + key); } catch { return null; }
+    },
+    set(key, value) {
+      try { localStorage.setItem("lumina-" + key, value); } catch { /* Private window. */ }
+    }
+  };
+
+  const pickTheme = mode => {
+    doc.style.setProperty("--change", mode === "light" ? ".72s" : ".35s");
+    doc.dataset.theme = mode;
+    get('meta[name="theme-color"]').content = {light: "#fbf9f5", dark: "#1a1715", oled: "#000000"}[mode];
+    for (const button of all("[data-mode]")) {
+      button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
+    }
+  };
+  const saved = settings.get("theme");
+  pickTheme(["light", "dark", "oled"].includes(saved) ? saved : dark.matches ? "dark" : "light");
+  for (const button of all("[data-mode]")) {
+    button.addEventListener("click", () => {
+      pickTheme(button.dataset.mode);
+      settings.set("theme", button.dataset.mode);
+    });
+  }
+  dark.addEventListener("change", () => {
+    if (!settings.get("theme")) pickTheme(dark.matches ? "dark" : "light");
+  });
+
+  const intro = get("#intro-video");
+  const introButton = get("#intro-play");
+  const cinema = get("#cinema");
+  const film = get("#film");
+  const progress = get(".timeline div");
+  const slider = get("#layer");
+  const layers = get("#layer-image");
+  const layerButton = get("#layer-play");
+  const originalTitle = document.title;
+  const pluginPage = document.body.hasAttribute("data-plugin");
+  const pageLinks = all("[data-page]").map(link => [link, link.getAttribute("href").split("#")]);
+  const translations = [
+    ["[data-zh]", "zh", "textContent"],
+    ["[data-alt]", "alt", "alt"],
+    ["[data-label]", "label", "ariaLabel"]
+  ].flatMap(([selector, key, attribute]) => all(selector).map(node => ({
+    node, attribute, en: node[attribute], zh: node.dataset[key]
+  })));
+  let chinese = /^zh\b/i.test(query.get("lang") || settings.get("lang") || navigator.language);
+  let activePreview = null;
+  let layerPlaying = false;
+  let layerTimer;
+  let displayed = 7;
+  let direction = -1;
+  let revision = 0;
+  const t = (en, zh) => chinese ? zh : en;
+
+  function playbackLabel(button, playing, subject) {
+    const action = playing ? t("Pause", "暂停") : t("Play", "播放");
+    button.title = button.ariaLabel = action + (chinese ? "" : " ") + subject;
+    button.querySelector("use").setAttribute("href", playing ? "#pause-icon" : "#play-icon");
+  }
+  function refreshControls() {
+    playbackLabel(introButton, activePreview?.video === intro, pluginPage ? t("Sable preview", "Sable 预览") : t("launcher tour", "启动器演示"));
+    if (layerButton) playbackLabel(layerButton, layerPlaying, t("layers", "分层演示"));
+  }
+  function setLanguage() {
+    doc.lang = t("en", "zh-CN");
+    document.title = t(originalTitle, pluginPage ? "机械动力蓝图库 · Lumina 启动器" : "Lumina 启动器 · Windows 上的 Minecraft Java 版");
+    for (const [link, [destination, id]] of pageLinks) {
+      link.href = destination + "?lang=" + doc.lang + (id ? "#" + id : "");
+    }
+    for (const {node, attribute, en, zh} of translations) node[attribute] = t(en, zh);
+    for (const button of all("[data-mode]")) button.title = button.ariaLabel;
+    const next = get("#language span");
+    next.textContent = t("中文", "EN");
+    next.lang = t("zh-CN", "en");
+    get("#language").ariaLabel = t("切换到简体中文", "Switch to English");
+    refreshControls();
+    if (slider) describeLayer();
+    if (model) describeModel();
+    const notes = get(".memory-note a");
+    if (notes) notes.hash = chinese ? "简体中文" : "";
+  }
+  get("#language").addEventListener("click", () => {
+    chinese = !chinese;
+    settings.set("lang", t("en", "zh-CN"));
+    setLanguage();
+    if (query.has("lang")) {
+      query.set("lang", doc.lang);
+      try { history.replaceState(null, "", "?" + query + location.hash); } catch { /* Local preview. */ }
+    }
+  });
+
+  // All previews stay on their still images until someone points at one.
+  // On touchscreens the picture toggles playback and the expand button opens the player.
+  const previews = all(".preview").map(link => ({
+    link, video: link.querySelector("video"), lastInput: null, intent: null
+  }));
+  const hero = previews.find(p => p.video === intro);
+
+  function stopPreview(item = activePreview) {
+    if (!item || item !== activePreview) return;
+    activePreview = null;
+    item.intent = null;
+    item.video.pause();
+    if (item.video.readyState >= 1) item.video.currentTime = 0;
+    item.link.classList.remove("playing");
+    refreshControls();
+  }
+
+  function startPreview(item, intent) {
+    if (cinema.open || document.hidden) return;
+    if (item === activePreview) {
+      item.intent = intent;
+      return;
+    }
+    stopPreview();
+    activePreview = item;
+    item.intent = intent;
+    const video = item.video;
+    video.muted = true;
+    if (!video.getAttribute("src")) video.src = item.link.href;
+    video.play().catch(() => {
+      if (item === activePreview && video.paused) stopPreview(item);
+    });
+    refreshControls();
+  }
+
+  function togglePreview(item) {
+    if (activePreview === item) stopPreview(item);
+    else startPreview(item, "explicit");
+  }
+
+  for (const item of previews) {
+    const {link, video} = item;
+    link.addEventListener("pointerenter", e => {
+      if (e.pointerType !== "touch" && hover.matches && !e.buttons && activePreview !== item) {
+        startPreview(item, "hover");
+      }
+    });
+    link.addEventListener("pointerleave", () => {
+      if (item.intent === "hover") stopPreview(item);
+    });
+    link.addEventListener("pointerdown", e => { item.lastInput = e.pointerType; });
+    link.addEventListener("keydown", e => {
+      item.lastInput = "keyboard";
+      if (e.code === "Space") {
+        e.preventDefault();
+        if (!e.repeat) togglePreview(item);
+      }
+    });
+    link.addEventListener("click", e => {
+      if (e.detail && (e.pointerType === "touch" || item.lastInput === "touch")) {
+        e.preventDefault();
+        togglePreview(item);
+      }
+    });
+    link.addEventListener("blur", () => {
+      if (item.lastInput === "keyboard") stopPreview(item);
+    });
+    video.addEventListener("playing", () => {
+      if (item === activePreview) link.classList.add("playing");
+      else video.pause();
+    });
+    video.addEventListener("error", () => stopPreview(item));
+  }
+  introButton.addEventListener("click", () => togglePreview(hero));
+  intro.addEventListener("timeupdate", () => {
+    progress.style.transform = "scaleX(" + (intro.currentTime / intro.duration || 0) + ")";
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      stopPreview();
+      stopLayers();
+      film.pause();
+    }
+  });
+  if (typeof cinema.showModal === "function") {
+    for (const link of all("[data-view]")) link.addEventListener("click", event => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      const clip = link.closest("[data-clip]");
+      const name = clip.querySelector(".clip-title").textContent;
+      const preview = clip.querySelector("video");
+      const time = preview === activePreview?.video ? preview.currentTime : 0;
+      stopPreview();
+      stopLayers();
+      get("#clip-name").textContent = film.ariaLabel = name;
+      film.poster = get("#still").href = clip.querySelector("img").src;
+      film.src = get("#film-link").href = link.href;
+      film.currentTime = time;
+      cinema.showModal();
+      film.play().catch(() => {});
+    });
+    cinema.addEventListener("click", event => {
+      if (event.target !== cinema) return;
+      const r = cinema.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) cinema.close();
+    });
+    cinema.addEventListener("close", () => {
+      film.pause();
+      film.removeAttribute("src");
+      film.load();
+    });
+  }
+
+  // Count non-air schematic entries in each Y slice. The viewer is cumulative.
+  const perLayer = [353, 296, 291, 277, 291, 293, 280, 286, 287, 298];
+  const frames = new Map();
+  function describeLayer() {
+    const count = perLayer.slice(0, displayed).reduce((sum, n) => sum + n, 0).toLocaleString("en-US");
+    get("#level").value = displayed + " / 10";
+    get("#block-count").textContent = count + t(" blocks", " 个方块");
+    layers.alt = t("Warehouse schematic through layer " + displayed, "仓库蓝图，显示至第 " + displayed + " 层");
+    slider.setAttribute("aria-valuetext", t("Layer " + displayed + " of 10", "第 " + displayed + " 层，共 10 层"));
+  }
+  function loadLayer(n) {
+    if (frames.has(n)) return frames.get(n);
+    const img = new Image();
+    img.src = "assets/layers/layer-" + String(n).padStart(2, "0") + ".webp";
+    const ready = img.decode().then(() => img).catch(() => {
+      frames.delete(n);
+      return null;
+    });
+    frames.set(n, ready);
+    return ready;
+  }
+  function setThumb(n) {
+    slider.value = n;
+    slider.style.setProperty("--pos", (n - 1) * 100 / 9 + "%");
+  }
+  async function showLayer(n) {
+    const id = ++revision;
+    setThumb(n);
+    const frame = await loadLayer(n);
+    if (id !== revision) return;
+    if (!frame) {
+      stopLayers();
+      setThumb(displayed);
+      get("#block-count").textContent = t("Layer unavailable", "此层图片暂不可用");
+      return;
+    }
+    layers.src = frame.src;
+    displayed = n;
+    describeLayer();
+    if (layerPlaying) layerTimer = setTimeout(advanceLayer, n === 1 || n === 10 ? 1100 : 480);
+  }
+  function advanceLayer() {
+    if (displayed === 1) direction = 1;
+    if (displayed === 10) direction = -1;
+    showLayer(displayed + direction);
+  }
+  function stopLayers() {
+    layerPlaying = false;
+    clearTimeout(layerTimer);
+    refreshControls();
+  }
+  slider?.addEventListener("input", () => {
+    stopLayers();
+    showLayer(Number(slider.value));
+  });
+  layerButton?.addEventListener("click", () => {
+    if (layerPlaying) return stopLayers();
+    layerPlaying = true;
+    refreshControls();
+    advanceLayer();
+  });
+  // Each Sable file has 36 real views. Swap the sheet only after it decodes.
+  const angle = get("#angle");
+  const spin = get("#spin");
+  const model = get("#model");
+  const modelInfo = {
+    vehicle: {name: ["Painted Sable off-roader", "Sable 涂装线控版越野车"], dimensions: "8 × 6 × 12", blocks: 247, entities: 3},
+    frame: {name: ["Bare Sable chassis", "Sable 越野底盘"], dimensions: "5 × 4 × 9", blocks: 82, entities: 2}
+  };
+  let shownModel = "vehicle";
+  let loadId = 0;
+  let drag;
+
+  function rotate(index) {
+    const step = ((index % 36) + 36) % 36;
+    const degrees = step * 10 + "°";
+    angle.value = step;
+    angle.style.setProperty("--pos", step * 100 / 35 + "%");
+    get("#degrees").value = degrees;
+    angle.setAttribute("aria-valuetext", degrees);
+    const x = -100 * (step % 6) / 6;
+    const y = -100 * Math.floor(step / 6) / 6;
+    model.style.transform = "translate(" + x + "%," + y + "%)";
+  }
+
+  function describeModel() {
+    const info = modelInfo[shownModel];
+    model.alt = t(...info.name);
+    get("#model-facts").textContent = info.dimensions + " · " +
+      info.blocks + t(" blocks", " 个方块") + " · " + info.entities + t(" entities", " 个实体");
+  }
+  for (const button of all("[data-model]")) {
+    button.addEventListener("click", async () => {
+      const next = button.dataset.model;
+      if (!Object.hasOwn(modelInfo, next)) return;
+      const id = ++loadId;
+      get(".orbit .error").hidden = true;
+      spin.setAttribute("aria-busy", "true");
+      const sheet = new Image();
+      sheet.src = "assets/sable/" + next + ".webp";
+      try {
+        await sheet.decode();
+        if (id !== loadId) return;
+        model.src = sheet.src;
+        shownModel = next;
+        for (const option of all("[data-model]")) option.setAttribute("aria-pressed", String(option === button));
+        describeModel();
+      } catch {
+        if (id === loadId) get(".orbit .error").hidden = false;
+      } finally {
+        if (id === loadId) spin.removeAttribute("aria-busy");
+      }
+    });
+  }
+  model?.addEventListener("error", () => { get(".orbit .error").hidden = false; });
+  angle?.addEventListener("input", () => rotate(Number(angle.value)));
+  spin?.addEventListener("pointerdown", event => {
+    if (!event.isPrimary || event.button !== 0 || drag) return;
+    spin.setPointerCapture(event.pointerId);
+    spin.classList.add("dragging");
+    drag = {id: event.pointerId, x: event.clientX, start: Number(angle.value), width: spin.clientWidth};
+  });
+  spin?.addEventListener("pointermove", event => {
+    if (event.pointerId !== drag?.id) return;
+    rotate(drag.start + Math.round(36 * (event.clientX - drag.x) / drag.width));
+  });
+  spin?.addEventListener("lostpointercapture", event => {
+    if (event.pointerId !== drag?.id) return;
+    drag = null;
+    spin.classList.remove("dragging");
+  });
+  if (angle) rotate(0);
+
+  const watcher = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.target !== layers) {
+        if (activePreview?.link === entry.target && entry.intersectionRatio < .1) stopPreview();
+      } else if (entry.intersectionRatio < .1) stopLayers();
+      else if (!navigator.connection?.saveData) {
+        for (const i of [6, 8]) loadLayer(i);
+      }
+    }
+  }, {threshold: .1, rootMargin: "-78px 0px 0px 0px"});
+  window.addEventListener("hashchange", () => {
+    if (activePreview && !activePreview.link.closest(":target")) stopPreview();
+    if (location.hash !== "#create") stopLayers();
+  });
+  setLanguage();
+  doc.classList.add("js");
+  for (const {link} of previews) watcher.observe(link);
+  if (layers) watcher.observe(layers);
+})();

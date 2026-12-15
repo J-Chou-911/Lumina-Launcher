@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create schematics · Lumina Launcher</title>
+  <meta name="description" content="The optional Create schematics plugin for Lumina. Inspect a Sable chassis, explore a warehouse layer by layer and browse CMS.">
+  <meta name="theme-color" content="#fbf9f5">
+  <meta property="og:title" content="Create schematics · Lumina Launcher">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Explore Create schematics and Sable vehicles in Lumina’s optional plugin for Windows.">
+  <meta property="og:image" content="https://j-chou-911.github.io/Lumina-Launcher/assets/screenshots/sable-vehicle.webp">
+  <meta property="og:url" content="https://j-chou-911.github.io/Lumina-Launcher/blueprints.html">
+  <link rel="canonical" href="https://j-chou-911.github.io/Lumina-Launcher/blueprints.html">
+  <link rel="icon" href="assets/lumina.png" type="image/png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body id="top" data-plugin>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="play-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8Z"/></symbol>
+    <symbol id="pause-icon" viewBox="0 0 24 24"><path stroke-width="4" d="M7.5 5v14m9-14v14"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
+    <symbol id="black" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path stroke-width="2.5" d="m5 12 5 5L19 7"/></symbol>
+  </svg>
+  <a class="skip" href="#main" data-zh="跳至正文">Skip to content</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a href="index.html" data-page class="brand"><img src="assets/lumina.png" alt="" width="34" height="34">Lumina</a>
+      <nav aria-label="On this page" data-label="页面导航">
+        <a href="index.html" data-zh="启动器" data-page>Launcher</a>
+        <a href="#sable">Sable</a>
+        <a href="#create">Create</a>
+        <a href="#cms">CMS</a>
+        <a href="#installation" data-zh="安装">Install</a>
+      </nav>
+      <div class="preferences js-only">
+        <div class="themes" role="group" aria-label="Page theme" data-label="网页主题">
+          <button data-mode="light" aria-label="Light" data-label="浅色" aria-pressed="true"><svg class="ico"><use href="#sun"/></svg></button>
+          <button data-mode="dark" aria-label="Dark" data-label="深色" aria-pressed="false"><svg class="ico"><use href="#moon"/></svg></button>
+          <button data-mode="oled" aria-label="OLED Black" data-label="OLED 纯黑" aria-pressed="false"><svg class="ico"><use href="#black"/></svg></button>
+        </div>
+        <button id="language"><svg class="ico"><use href="#world"/></svg><span lang="zh-CN">中文</span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="intro wrap" aria-labelledby="name">
+      <div class="intro-copy">
+        <p class="eyebrow" data-zh="Lumina · 可选插件 · 开发中">Lumina · Optional plugin · In development</p>
+        <h1 id="name" data-zh="机械动力蓝图库">Create schematics</h1>
+        <p class="lead" data-zh="使用实例中的模型和材质，在启动器里查看蓝图、核对材料，并将选定的文件添加到实例。">Use the models and textures in an instance to preview a build, check the materials and add a schematic to your library.</p>
+        <div class="actions">
+          <a class="button primary" href="#sable"><span data-zh="交互预览">Interactive preview</span><svg class="ico"><use href="#down"/></svg></a>
+          <a class="button secondary" data-page href="index.html#extensions"><span data-zh="返回启动器">Lumina Launcher</span></a>
+        </div>
+        <span class="fine-pointer media-tip js-only" data-zh="悬停播放，点击放大">Hover to play · Click to enlarge</span>
+        <span class="coarse-pointer media-tip js-only" data-zh="轻触播放，使用放大按钮查看">Tap to play · Use the expand button to enlarge</span>
+      </div>
+      <figure class="hero-clip" data-clip="sable-vehicle" id="sable-vehicle">
+        <a class="stage preview" href="assets/motion/sable-vehicle.mp4" data-view>
+          <img src="assets/screenshots/sable-vehicle.webp" width="1200" height="750" alt="A Sable vehicle in the Create schematics viewer. Hover to play, click to enlarge." data-alt="在蓝图扩展中预览 Sable 越野车。悬停播放，点击放大。">
+          <video id="intro-video" width="1200" height="750" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <div class="timeline" aria-hidden="true"><div></div></div>
+        </a>
+        <figcaption class="player">
+          <button class="play js-only" id="intro-play" aria-label="Play"><svg class="ico"><use href="#play-icon"/></svg></button>
+          <span class="clip-title" data-zh="Sable 越野车 · 结构与材料">Sable off-roader · Structure and materials</span>
+          <span class="hover-hint fine-pointer js-only" data-zh="悬停播放">Hover to play</span>
+          <a href="assets/motion/sable-vehicle.mp4" class="icon-link" data-view aria-label="Enlarge demo" data-label="放大演示"><svg class="ico"><use href="#expand"/></svg></a>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="sable" class="separator">
+      <div class="wrap">
+        <div class="blueprint vehicle">
+          <div class="draft-copy">
+            <p class="eyebrow" data-zh="机械动力扩展 · 交互预览">Create extension · Interactive preview</p>
+            <h2 data-zh="Sable 物理结构">Sable structures</h2>
+            <p data-zh="两份越野车蓝图均从实例中读取。拖动车身或切换到底盘，可以从 36 个角度查看车轮、传动和驾驶室。">Both schematics come from an instance’s Sable library. Switch between the chassis and the painted vehicle, then drag to inspect the wheels, drivetrain and cab from 36 angles.</p>
+            <p class="fine" data-zh="Lumina 按蓝图中记录的位置和朝向还原子结构。网页使用启动器渲染的各个视角。行驶、受力与碰撞仍需进游戏验证。">Lumina renders each Sable sub-level in its saved position and orientation. This page uses those renders. Motion and collision testing still takes place in the game.</p>
+            <a href="#sable-vehicle" class="text-link"><span data-zh="查看整车与材料清单">Vehicle and materials demo</span><svg class="ico"><use href="#down"/></svg></a>
+          </div>
+          <figure class="viewer orbit">
+            <div class="models js-only" role="group" aria-label="Sable schematic" data-label="选择 Sable 蓝图">
+              <button data-model="vehicle" aria-pressed="true" data-zh="涂装线控版">Painted vehicle</button>
+              <button data-model="frame" aria-pressed="false" data-zh="越野底盘">Bare chassis</button>
+            </div>
+            <div class="render">
+              <div id="spin">
+                <img id="model" src="assets/sable/vehicle.webp" width="3696" height="2688" loading="lazy" draggable="false" alt="Painted Sable off-roader">
+              </div>
+            </div>
+            <figcaption class="layer-controls">
+              <p id="model-facts" aria-live="polite">8 × 6 × 12 · 247 blocks · 3 entities</p>
+              <div class="slider js-only">
+                <label for="angle" data-zh="旋转">Rotate</label>
+                <input id="angle" type="range" min="0" max="35" value="0" step="1">
+                <output id="degrees" for="angle">0°</output>
+              </div>
+              <p class="error" role="status" hidden data-zh="此视角暂时无法读取，请查看下方演示。">This view is unavailable. See the demos below.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="feature structure">
+          <article class="clip" id="sable-structure" data-clip="sable-structure">
+            <a class="watch preview" href="assets/motion/sable-structure.mp4" data-view>
+              <img loading="lazy" src="assets/screenshots/sable-structure.webp" width="1200" height="750" alt="A bare Sable chassis in the Create schematics library" data-alt="机械动力蓝图库中的 Sable 越野底盘">
+              <video width="1200" height="750" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <span class="watch-label"><svg class="ico"><use href="#play-icon"/></svg>0:07</span>
+            </a>
+            <div class="row">
+              <h3 class="clip-title" data-zh="对照底盘和包壳结构">Compare the chassis and shell</h3>
+              <a class="icon-link" data-view href="assets/motion/sable-structure.mp4" aria-label="Enlarge · Compare the chassis and shell" data-label="放大 · 对照底盘和包壳结构"><svg class="ico"><use href="#expand"/></svg></a>
+            </div>
+            <p data-zh="旋转由 82 个方块组成的底盘。再打开另一份 267 个方块的包壳蓝图，从 Original textures 切到 Solid view，查看网格外壳的整体轮廓。">Rotate the 82-block chassis, then open a separate 267-block shell. Switch from Original textures to Solid view to read the outline through the lattice.</p>
+          </article>
+          <div class="feature-copy">
+            <p class="eyebrow" data-zh="实例蓝图 · 三份独立文件">Instance library · Three files</p>
+            <h3 data-zh="越野车结构对照">Off-road vehicle schematics</h3>
+            <dl class="key builds">
+              <div><dt data-zh="底盘">Chassis</dt><dd data-zh="82 个方块 · 26 种 · 2 个实体">82 blocks · 26 types · 2 entities</dd></div>
+              <div><dt data-zh="包壳版">Shell</dt><dd data-zh="267 个方块 · 43 种 · 1 个实体">267 blocks · 43 types · 1 entity</dd></div>
+              <div><dt data-zh="涂装线控版">Painted</dt><dd data-zh="247 个方块 · 44 种 · 3 个实体">247 blocks · 44 types · 3 entities</dd></div>
+            </dl>
+            <p class="fine" data-zh="涂装版的材料面板标出了 20 个简化模型和 1 项缺失资源。模型精度取决于实例中可用的资源。">For the painted vehicle, the materials panel reports 20 simplified models and one missing asset. Preview detail depends on the resources available in the instance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="create" class="separator">
+      <div class="wrap">
+        <div class="blueprint">
+          <div class="draft-copy">
+            <p class="eyebrow" data-zh="分层预览 · 1–10 层">Layer preview · 1–10</p>
+            <h2 data-zh="机械动力蓝图">Create schematics</h2>
+            <p data-zh="拖动滑块，从传送带看到仓库顶盖。这份 24 × 10 × 15 的蓝图包含 35 种、共 2,952 个方块。">Slide through the ten layers of a warehouse, from the belts to the roof. This 24 × 10 × 15 schematic contains 2,952 blocks of 35 types.</p>
+            <p class="fine" data-zh="网页展示的是 Lumina 按层渲染的图像。启动器里可以自由旋转、平移和缩放。部分附属模组的模型为简化显示。">This page uses layer images rendered by Lumina. In the launcher you can rotate, pan and zoom. Some add-on models are simplified.</p>
+            <a href="assets/screenshots/chassis.webp" class="text-link"><span data-zh="查看另一份 67 方块底盘蓝图">See a 67-block vehicle chassis</span><svg class="ico"><use href="#up-right"/></svg></a>
+          </div>
+          <figure class="viewer">
+            <div class="render">
+              <img id="layer-image" loading="lazy" width="1200" height="936" src="assets/layers/layer-07.webp" alt="Warehouse schematic, layers 1–7" data-alt="仓库蓝图第 1 至 7 层">
+            </div>
+            <figcaption class="layer-controls js-only">
+              <div class="row">
+                <label for="layer"><svg class="ico"><use href="#stack"/></svg><span data-zh="层高">Layer</span> <output id="level" for="layer">7 / 10</output></label>
+                <span id="block-count">2,081 blocks</span>
+              </div>
+              <div class="slider">
+                <button class="play" id="layer-play" aria-label="Play layers"><svg class="ico"><use href="#play-icon"/></svg></button>
+                <input id="layer" type="range" min="1" max="10" step="1" value="7">
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="gallery create-gallery">
+
+          <article class="clip" id="create-warehouse" data-clip="create-warehouse">
+            <a class="watch preview" href="assets/motion/create-warehouse.mp4" data-view>
+              <img loading="lazy" src="assets/screenshots/warehouse.webp" width="1200" height="750" alt="Warehouse in the English Create schematics viewer" data-alt="英文机械动力蓝图库中的仓库预览">
+              <video width="1200" height="750" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <span class="watch-label"><svg class="ico"><use href="#play-icon"/></svg>0:07</span>
+            </a>
+            <div class="row">
+              <h3 class="clip-title" data-zh="旋转仓库蓝图">Rotate the warehouse</h3>
+              <a class="icon-link" data-view href="assets/motion/create-warehouse.mp4" aria-label="Enlarge · Rotate the warehouse" data-label="放大 · 旋转仓库蓝图"><svg class="ico"><use href="#expand"/></svg></a>
+            </div>
+            <p data-zh="拖动模型改变视角，再降低显示层数，查看顶盖下的传送带。预览会使用所选实例的资源。">Drag to turn the view, then lower the layer limit to see the belts beneath the roof. The preview uses the selected instance’s resources.</p>
+          </article>
+
+          <article class="clip" id="materials" data-clip="materials">
+            <a class="watch preview" href="assets/motion/materials.mp4" data-view>
+              <img loading="lazy" src="assets/screenshots/materials.webp" width="1200" height="750" alt="Material counts and simplified models in the warehouse" data-alt="仓库的材料数量和简化模型提示">
+              <video width="1200" height="750" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <span class="watch-label"><svg class="ico"><use href="#play-icon"/></svg>0:06</span>
+            </a>
+            <div class="row">
+              <h3 class="clip-title" data-zh="核对方块清单">Check the materials</h3>
+              <a class="icon-link" data-view href="assets/motion/materials.mp4" aria-label="Enlarge · Check the materials" data-label="放大 · 核对方块清单"><svg class="ico"><use href="#expand"/></svg></a>
+            </div>
+            <p data-zh="这份蓝图包含 1,369 个安山机壳、313 个动力合成器和 269 个传送带方块。统计按放置的方块计算，合成用量需要另算。">Lumina counts the blocks in the structure, including 1,369 Andesite Casings, 313 Mechanical Crafters and 269 Belt blocks. Crafting costs can differ.</p>
+          </article>
+        </div>
+        <div class="subnote">
+          <p data-zh="还可以按实例浏览蓝图、搜索 CMS，或在副本上转换 1.20.1 和 1.21.1 两个版本之间支持的字段。">Browse local and instance libraries, search CMS or convert supported fields between 1.20.1 and 1.21.1 on a copy.</p>
+        </div>
+      </div>
+    </section>
+    <section id="catalog" class="separator band">
+      <div class="wrap">
+        <div class="feature add-tools">
+          <div class="feature-copy">
+            <p class="eyebrow" data-zh="社区作品 · CMS">Community builds · CMS</p>
+            <h2 data-zh="浏览 CMS 蓝图站">Browse CMS</h2>
+            <p data-zh="示例为涵涵子发布的「555刷铁机」。作品页列出了尺寸、应力和可用文件，可对照 1.21.1 NeoForge 和 1.20.1 Forge 两套版本。">This iron farm by 涵涵子 measures 5 × 5 × 5. Its listing includes stress impact and files for both NeoForge 1.21.1 and Forge 1.20.1.</p>
+            <p data-zh="选择 Get &amp; preview 后，蓝图先保存到本地库，再由你决定是否加入实例。演示只浏览了项目，没有下载文件。">Get &amp; preview saves a file to the local library first. You decide whether to add it to an instance. This recording stops at the file list.</p>
+          </div>
+          <article class="clip" id="cms" data-clip="cms">
+            <a class="watch preview" href="assets/motion/cms.mp4" data-view>
+              <img loading="lazy" src="assets/screenshots/cms.webp" width="1200" height="750" alt="CMS schematic results and files for two Minecraft versions" data-alt="CMS 蓝图站搜索结果与两个游戏版本的文件">
+              <video width="1200" height="750" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <span class="watch-label"><svg class="ico"><use href="#play-icon"/></svg>0:07</span>
+            </a>
+            <div class="row">
+              <h3 class="clip-title" data-zh="作品详情与版本文件">Project and version details</h3>
+              <a class="icon-link" data-view href="assets/motion/cms.mp4" aria-label="Enlarge · Project and version details" data-label="放大 · 作品详情与版本文件"><svg class="ico"><use href="#expand"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="installation" class="separator">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow" data-zh="可选安装 · R59">Optional installation · R59</p>
+          <h2 data-zh="安装蓝图库">Installing the plugin</h2></div>
+          <p data-zh="点击启动器顶部的「+」。程序会优先查找同目录的 Lumina-Create.lumina，也可以拖入文件或手动选择与当前版本匹配的安装包。R59 插件包为 0.74 MiB，尚未公开下载。">Choose + in Lumina. The launcher looks for Lumina-Create.lumina beside the executable. You can also drop in a matching package or select it manually. The 0.74 MiB R59 package is still private.</p>
+        </div>
+        <a class="text-link" href="index.html#extension-install" data-page><span data-zh="返回启动器主页查看安装演示">View installation in the launcher tour</span><svg class="ico"><use href="#up-right"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="separator">
+    <div class="wrap">
+      <div class="row">
+        <a class="brand" href="#top"><img src="assets/lumina.png" width="30" height="30" alt="">Lumina</a>
+        <a class="text-link" href="https://github.com/J-Chou-911/Lumina-Launcher">GitHub <svg class="ico"><use href="#up-right"/></svg></a>
+      </div>
+      <p data-zh="Lumina 是独立项目，并非 Minecraft 官方产品，未获 Mojang 或 Microsoft 批准，与两者均无关联。Lumina 与 CurseForge、Modrinth 和机械动力团队也无隶属关系。">Lumina is an independent project. It is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft. Lumina is unaffiliated with CurseForge, Modrinth and the Create team.</p>
+    </div>
+  </footer>
+  <dialog id="cinema" aria-labelledby="clip-name">
+    <form method="dialog" class="row">
+      <h3 id="clip-name"></h3>
+      <button class="icon-link" aria-label="Close" data-label="关闭" autofocus><svg class="ico"><use href="#close"/></svg></button>
+    </form>
+    <video id="film" controls loop playsinline muted></video>
+    <div class="film-links">
+      <a id="still" href="assets/screenshots/sable-vehicle.webp" data-zh="看原图">Full-size still</a>
+      <a id="film-link" href="assets/motion/sable-vehicle.mp4" data-zh="打开原视频">Original video</a>
+    </div>
+  </dialog>
+</body>
+</html>
