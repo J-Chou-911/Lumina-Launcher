@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumina · Minecraft Java Edition launcher for Windows</title>
+<meta name="description" content="Lumina is a free, independent Windows launcher for Minecraft Java Edition. Keep modpacks separate, check dependencies and preview Create schematics in 3D.">
+<meta name="theme-color" content="#faf8f5">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#241e19;--faint:#685e55;--hot:#b83c08;--paper:#faf8f5;--line:#e3dcd3;--white:#fff}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 system-ui,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1176px;padding:0 clamp(20px,5vw,60px);margin:auto}
+a{color:inherit;text-decoration:none}a:hover{color:var(--hot)}button,a,label{touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;background:transparent;cursor:pointer;padding:6px}
+a:focus-visible,button:focus-visible,input:focus-visible+label{outline:3px solid var(--hot);outline-offset:4px}
+header,nav,footer,.bar,.tools,.choice{display:flex;align-items:center;justify-content:space-between;gap:18px}
+header{min-height:76px;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:22px;letter-spacing:-.8px;display:inline-flex;align-items:center;gap:10px}
+.brand svg{width:26px;color:var(--hot)}
+nav{font-size:14px;font-weight:600}nav a{border-left:1px solid var(--line);padding-left:22px}
+.hero{display:grid;grid-template-columns:minmax(0, .91fr) minmax(0,1.22fr);align-items:center;gap:clamp(32px,5vw,72px);padding:clamp(45px,7vw,88px) 0}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--hot);margin:0}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(58px,7vw,88px);letter-spacing:-.065em;line-height:1.12;margin:10px 0 18px}
+h1 span{color:var(--hot)}h2{font-size:clamp(23px,3vw,31px);letter-spacing:-.035em;line-height:1.22}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.5;color:var(--faint);text-wrap:pretty}
+.status{display:flex;gap:10px;align-items:center;margin-top:25px;font-size:14px;font-weight:600}
+.status i{display:block;width:8px;height:8px;background:#ce470c;border-radius:50%;margin:4px;box-shadow:0 0 0 4px #ce470c18}
+figure{background:var(--white);border:1px solid var(--line);border-radius:19px;overflow:hidden;box-shadow:0 14px 40px #5929110a}
+.bar,.tools{padding:13px 18px;font-size:13px;gap:8px}.bar{font-weight:650}.bar b{color:var(--hot);font-size:11px;letter-spacing:1px}
+.scene{display:grid;place-items:center;background:radial-gradient(circle,#ded5cb .85px,transparent 1px) 0 0/17px 17px,#fbf9f6;border-block:1px solid var(--line);aspect-ratio:2.18;overflow:hidden}
+.scene img{grid-area:1/1;width:100%;height:auto;display:block;transform:scale(1.27);filter:drop-shadow(0 10px 7px #3b190b14)}
+.scene img+img{display:none}figure:has(#drive:checked) .scene img:first-child{display:none}figure:has(#drive:checked) .scene img+img{display:block}
+.tools{color:var(--faint);font-size:12px;flex-wrap:wrap}
+.choice{position:relative;gap:4px}.choice input{position:absolute;width:1px;height:1px;opacity:0}
+label{font-weight:600;cursor:pointer;border-radius:7px;padding:6px 11px;color:var(--ink);font-size:13px}
+label:hover{background:var(--paper)}input:checked+label{background:#fbe9df;color:var(--hot)}
+.flow{border-top:1px solid var(--line);padding:40px 0 48px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:29px}
+.grid h3{font-size:18px;letter-spacing:-.4px;line-height:1.35;margin-bottom:9px}
+.grid svg{height:25px;width:25px;color:var(--hot);margin:0 0 12px}
+.grid p,.integration p{color:var(--faint);font-size:15px;line-height:1.7}
+.integration{display:grid;grid-template-columns:1fr 2fr;gap:24px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3.5vw,36px)}
+.integration h2{margin-top:6px;font-size:24px}
+footer{padding:32px 0 40px;color:var(--faint);font-size:12px;align-items:flex-start}footer p{max-width:680px}footer a{color:var(--ink);white-space:nowrap;font-weight:600}
+[lang="en"] [data-zh],[lang="zh-CN"] [data-en]{display:none}
+@media(max-width:800px){.hero,.integration{grid-template-columns:1fr}.hero{gap:32px}.grid{grid-template-columns:1fr;gap:26px}.grid article{display:grid;grid-template-columns:30px 1fr;gap:5px 10px}.grid svg{grid-row:1/3}.grid h3{margin-bottom:0}.integration{gap:12px}.lead{max-width:34em}}
+@media(max-width:500px){header{min-height:64px}nav{gap:8px}nav a{padding-left:13px}.brand{font-size:20px;gap:6px}.tools,.bar{padding:11px 12px}.tools{font-size:11px}.tools label{padding:7px}.flow{padding:32px 0}footer{flex-wrap:wrap}.hero{padding:36px 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand"><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M3 2h7v17h15v3l-4 4H3zM19 2l1.9 5.1L26 9l-5.1 1.9L19 16l-1.9-5.1L12 9l5.1-1.9z"/></svg>Lumina</div>
+<nav><button type="button" id="lang" hidden><span data-en lang="zh-CN">简体中文</span><span data-zh lang="en">English</span></button><a href="https://github.com/J-Chou-911/Lumina-Launcher">GitHub ↗</a></nav>
+</header>
+<main>
+<section class="hero">
+<div>
+<p class="eyebrow">Minecraft Java Edition · Windows</p>
+<h1>Lumina<span>.</span></h1>
+<p class="lead" data-en>Keep each modpack in its own space. Switch between worlds, mods and Java versions without disturbing your other setups.</p>
+<p class="lead" data-zh>每个整合包都有独立的空间。切换世界、模组和 Java 版本，其他实例的配置依然如初。</p>
+<p class="status"><i></i><span data-en>Private beta in preparation · Always free</span><span data-zh>小范围内测筹备中 · 永久免费</span></p>
+</div>
+<figure>
+<figcaption class="bar"><span data-en>Create schematic preview</span><span data-zh>机械动力蓝图预览</span><b>3D</b></figcaption>
+<div class="scene">
+<img src="rig-belt.png" alt="A sloped Create conveyor with connected belts" width="960" height="432">
+<img src="rig-drive.png" alt="A sample assembly of pipes, casings and mechanical components" width="960" height="432">
+</div>
+<div class="tools"><div class="choice" role="radiogroup" aria-label="Model">
+<input type="radio" name="model" id="belt" checked><label for="belt"><span data-en>Conveyor</span><span data-zh>传送带</span></label>
+<input type="radio" name="model" id="drive"><label for="drive"><span data-en>Components</span><span data-zh>传动组件</span></label>
+</div><span data-en>Rendered in Lumina</span><span data-zh>Lumina 实际渲染</span></div>
+</figure>
+</section>
+<section class="flow">
+<h2 data-en>Inside the launcher</h2><h2 data-zh>启动器功能</h2>
+<div class="grid">
+<article>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+<h3 data-en>Separate instances</h3><h3 data-zh>独立实例</h3>
+<p data-en>Try a new mod loader without moving your saves. Each instance can use its own game folder, Java runtime and memory settings.</p>
+<p data-zh>试用新的模组加载器，无需移动旧存档。每个实例都能独立设置游戏目录、Java 运行时和内存分配。</p>
+</article>
+<article>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg>
+<h3 data-en>Mod management</h3><h3 data-zh>模组管理</h3>
+<p data-en>Check installed versions and disable individual mods. If a pack fails to launch, review missing dependencies and version conflicts.</p>
+<p data-zh>查看已装版本，单独启用或禁用模组。整合包启动失败时，查看缺失依赖和版本冲突的线索。</p>
+</article>
+<article>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l6-2 6 2 6-2v18l-6 2-6-2-6 2zM9 2v18M15 4v18"/></svg>
+<h3 data-en>Create schematics</h3><h3 data-zh>机械动力蓝图</h3>
+<p data-en>Rotate a build, inspect a single layer and check its materials before importing it. This optional tool approximates some add-on blocks.</p>
+<p data-zh>通过可选的蓝图工具旋转模型、逐层查看结构，导入前就能核对材料清单。部分附属方块采用近似模型。</p>
+</article>
+</div>
+</section>
+<section class="integration">
+<div><div class="eyebrow" data-en>Planned integration</div><div class="eyebrow" data-zh>计划接入</div><h2>CurseForge</h2></div>
+<p data-en>We plan to help players find compatible mods and install modpacks from their manifests. The integration would credit creators, link to original project pages and use authorized downloads only where authors allow third-party distribution.</p>
+<p data-zh>我们计划让玩家按实例版本查找兼容模组，并根据清单安装整合包。接入后会标注作者、链接到项目原页，并仅在作者允许第三方分发时通过授权渠道下载。</p>
+</section>
+</main>
+<footer>
+<p data-en>Lumina is an independent, non-commercial project built in Rust. No ads, paid features or subscriptions. It is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft. Lumina is not affiliated with CurseForge or the Create team.</p>
+<p data-zh>Lumina 是使用 Rust 开发的独立非商业项目，无广告、付费功能或订阅。Lumina 并非 Minecraft 官方产品，未获得 Mojang 或 Microsoft 的认可，与上述公司、CurseForge 和机械动力团队均无隶属关系。</p>
+<a href="https://github.com/J-Chou-911/Lumina-Launcher#readme"><span data-en>Documentation ↗</span><span data-zh>项目介绍 ↗</span></a>
+</footer>
+</div>
+<script>
+const toggle = document.getElementById('lang');
+toggle.hidden = false;
+function language(zh) {
+  document.documentElement.lang = zh ? 'zh-CN' : 'en';
+  document.querySelector('.choice').setAttribute('aria-label', zh ? '预览模型' : 'Model');
+  document.querySelector('#lang').setAttribute('aria-label', zh ? 'English' : '简体中文');
+  document.querySelectorAll('.scene img').forEach((img,i) => {
+    if (!img.dataset.alt) img.dataset.alt = img.alt;
+    img.alt = zh ? ['两端相连的机械动力斜向传送带','流体管道、机壳及传动组件'][i] : img.dataset.alt;
+  });
+}
+toggle.onclick = () => language(document.documentElement.lang === 'en');
+language(navigator.language.toLowerCase().startsWith('zh'));
+</script>
+</body>
+</html>
