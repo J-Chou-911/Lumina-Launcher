@@ -239,15 +239,21 @@ h3 { font-size: clamp(19px, 1.56vw, 23px); font-weight: 660; letter-spacing: -.0
 .draft-copy .text-link { margin-top: 29px; }
 .viewer { position: relative; min-width: 0; }
 .render { position: relative; isolation: isolate; }
-.render::before {
-  content: "";
+.ground-grid {
   position: absolute;
-  inset: -20% -22%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: -1;
-  --grid: color-mix(in srgb, var(--ink) 13%, transparent);
-  background: repeating-linear-gradient(30deg,transparent 0 25px,var(--grid) 25px 26px),
-              repeating-linear-gradient(150deg,transparent 0 25px,var(--grid) 25px 26px);
-  mask-image: radial-gradient(ellipse,black 12%,transparent 69%);
+  pointer-events: none;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: .85px;
+  stroke-opacity: .145;
+  mask-image: radial-gradient(ellipse 54% 42% at 50% 62%, black 48%, transparent 100%);
+}
+.orbit .ground-grid {
+  mask-image: radial-gradient(ellipse 53% 36% at 50% 65%, black 40%, transparent 100%);
 }
 .render img { aspect-ratio: 1200 / 936; filter: drop-shadow(0 12px 9px #2c1c081a); }
 .layer-controls { position: relative; margin: 0 auto; width: min(100%, 480px); font-size: 14px; font-weight: 610; font-variant-numeric: tabular-nums; }
@@ -286,11 +292,10 @@ input[type="range"]::-moz-range-thumb { background: var(--accent); border: 3px s
 .models button { border-radius: 9px; padding: 8px 17px; color: var(--copy); }
 .models button[aria-pressed="true"] { color: var(--layer); background: var(--ink); }
 .models button[aria-pressed="false"]:hover { color: var(--accent); }
-.orbit #spin { position: relative; aspect-ratio: 616 / 448; overflow: hidden; user-select: none; -webkit-user-select: none; }
+.orbit #spin { position: relative; filter: drop-shadow(0 16px 9px #21180910); aspect-ratio: 616 / 448; overflow: hidden; user-select: none; -webkit-user-select: none; }
 .js #spin { touch-action: pan-y pinch-zoom; cursor: grab; }
 .js #spin.dragging { cursor: grabbing; }
 #spin #model { width: 600%; max-width: none; height: 600%; aspect-ratio: auto; filter: none; pointer-events: none; }
-.orbit .render { filter: drop-shadow(0 16px 9px #21180910); }
 .orbit .slider { gap: 13px; }
 #model-facts { font-size: 15px; text-align: center; margin-bottom: 10px; }
 #degrees { min-width: 4ch; text-align: right; }

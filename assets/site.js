@@ -236,6 +236,54 @@
     position.style.setProperty("--pos", "0%");
   });
 
+  // Use the same perspective and block origin as the transparent blueprint renders.
+  // The floor lies half a schematic height below the camera target.
+  function floorProjection([sx, sy, sz], w, h, yaw, pitch, zoom, pan) {
+    const radians = Math.PI / 180;
+    const sa = Math.sin(yaw * radians), ca = Math.cos(yaw * radians);
+    const sp = Math.sin(pitch * radians), cp = Math.cos(pitch * radians);
+    const span = Math.hypot(sx, sz);
+    const scale = Math.min(w / span, h / (.57 * span + .9 * sy)) * .89 * zoom;
+    const distance = Math.max(6, Math.hypot(span, sy) * 2.55);
+    const y = -sy / 2;
+    return (x, z) => {
+      const along = sa * x + ca * z;
+      const s = scale * distance / (distance - cp * along - sp * y);
+      return [w / 2 + (ca * x - sa * z) * s, h * (.5 + pan) + (sp * along - cp * y) * s];
+    };
+  }
+  function makeFloor(image, width, height, pitch, zoom, pan) {
+    const ns = "http://www.w3.org/2000/svg";
+    const grid = document.createElementNS(ns, "svg");
+    grid.setAttribute("class", "ground-grid");
+    grid.setAttribute("aria-hidden", "true");
+    grid.setAttribute("viewBox", "0 0 " + width + " " + height);
+    grid.setAttribute("preserveAspectRatio", "none");
+    const lines = document.createElementNS(ns, "path");
+    lines.setAttribute("vector-effect", "non-scaling-stroke");
+    grid.append(lines);
+    image.before(grid);
+    return (size, yaw) => {
+      const [sx, , sz] = size;
+      const project = floorProjection(size, width, height, yaw, pitch, zoom, pan);
+      const reach = Math.ceil(1.15 * Math.hypot(sx, sz));
+      const point = (x, z) => {
+        const [u, v] = project(x, z);
+        return u.toFixed(4) + " " + v.toFixed(4);
+      };
+      let path = "";
+      for (let i = -reach; i <= reach; i++) {
+        const x = i + (sx % 2) / 2;
+        const z = i + (sz % 2) / 2;
+        path += "M" + point(x, -reach) + "L" + point(x, reach);
+        path += "M" + point(-reach, z) + "L" + point(reach, z);
+      }
+      lines.setAttribute("d", path);
+    };
+  }
+  // Slicing only hides blocks. All ten layers retain the full warehouse's camera.
+  if (layers) makeFloor(layers, 1200, 936, 30, 1.045, -.04)([24, 10, 15], 33);
+
   // Count non-air schematic entries in each Y slice. The viewer is cumulative.
   const perLayer = [353, 296, 291, 277, 291, 293, 280, 286, 287, 298];
   const frames = new Map();
@@ -301,9 +349,10 @@
   const angle = get("#angle");
   const spin = get("#spin");
   const model = get("#model");
+  const orbitFloor = spin && makeFloor(spin, 896, 652, 21, 1.06, -.025);
   const modelInfo = {
-    vehicle: {name: ["Painted Sable off-roader", "Sable 涂装线控版越野车"], dimensions: "8 × 6 × 12", blocks: 247, entities: 3},
-    frame: {name: ["Bare Sable chassis", "Sable 越野底盘"], dimensions: "5 × 4 × 9", blocks: 82, entities: 2}
+    vehicle: {name: ["Painted Sable off-roader", "Sable 涂装线控版越野车"], size: [8, 6, 12], blocks: 247, entities: 3},
+    frame: {name: ["Bare Sable chassis", "Sable 越野底盘"], size: [5, 4, 9], blocks: 82, entities: 2}
   };
   let shownModel = "vehicle";
   let loadId = 0;
@@ -311,6 +360,7 @@
 
   function rotate(index) {
     const step = ((index % 36) + 36) % 36;
+    orbitFloor(modelInfo[shownModel].size, 37 + step * 10);
     const degrees = step * 10 + "°";
     angle.value = step;
     angle.style.setProperty("--pos", step * 100 / 35 + "%");
@@ -324,7 +374,7 @@
   function describeModel() {
     const info = modelInfo[shownModel];
     model.alt = t(...info.name);
-    get("#model-facts").textContent = info.dimensions + " · " +
+    get("#model-facts").textContent = info.size.join(" × ") + " · " +
       info.blocks + t(" blocks", " 个方块") + " · " + info.entities + t(" entities", " 个实体");
   }
   for (const button of all("[data-model]")) {
@@ -341,6 +391,7 @@
         if (id !== loadId) return;
         model.src = sheet.src;
         shownModel = next;
+        rotate(Number(angle.value));
         for (const option of all("[data-model]")) option.setAttribute("aria-pressed", String(option === button));
         describeModel();
       } catch {
@@ -360,7 +411,10 @@
   });
   spin?.addEventListener("pointermove", event => {
     if (event.pointerId !== drag?.id) return;
-    rotate(drag.start + Math.round(36 * (event.clientX - drag.x) / drag.width));
+    const step = drag.start + Math.round(36 * (event.clientX - drag.x) / drag.width);
+    if (step === drag.step) return;
+    drag.step = step;
+    rotate(step);
   });
   spin?.addEventListener("lostpointercapture", event => {
     if (event.pointerId !== drag?.id) return;
