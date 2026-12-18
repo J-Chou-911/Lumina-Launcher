@@ -1,0 +1,18 @@
+Lumina 第三方扩展说明
+Lumina Third-Party Extension Policy
+
+简体中文
+
+欢迎独立开发兼容 Lumina 的扩展。作者可以发布自己有权分发的原创扩展，自行决定是否公开源码并选择适用的许可。请标明作者、适用版本和反馈渠道，让用户能够区分社区作品与官方产品。
+
+可以如实说明与 Lumina 的兼容关系。不得冒充官方或暗示获得官方认证、支持或担保。除法律另有规定或获得另行授权外，不得使用官方标志，也不得随扩展分发启动器、官方扩展、内部实现代码或其他受保护的素材。
+
+当前邀请测试版仅支持指定的官方扩展，尚未开放通用第三方安装接口。此说明不代表已发布开发工具包，也未授予内部接口实现的使用或分发许可。未来公开的开发工具、接口文档和示例以各自随附的许可为准。
+
+English
+
+We welcome independently developed extensions compatible with Lumina. Authors may publish their own original extensions when they have the necessary rights, decide whether to release the source, and choose an applicable license. Identify the author, compatible versions, and support channel so users can distinguish community work from official products.
+
+You may accurately describe compatibility with Lumina. Do not impersonate Lumina or imply official certification, support, or endorsement. Unless permitted by law or separately authorized, do not use official logos or distribute the launcher, official extensions, internal implementation code, or other protected assets with your extension.
+
+The current invite-only build accepts designated official extensions only. It has no general third-party installation interface yet. This policy does not announce an SDK or license the internal implementation. Any future public developer tools, interface documentation, and examples will carry their own terms.

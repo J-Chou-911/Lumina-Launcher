@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rendering and Export · Lumina Launcher</title>
+  <meta name="description" content="Compare Light and Trace exports of the same Create schematic. Switch between daylight, low sun and four local lights.">
+  <meta name="theme-color" content="#fbf9f5">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rendering and Export · Lumina Launcher">
+  <meta property="og:description" content="Explore the same warehouse under three lighting setups. Drag across two real Lumina exports.">
+  <meta property="og:image" content="https://j-chou-911.github.io/Lumina-Launcher/assets/studio/day-trace.webp">
+  <meta property="og:url" content="https://j-chou-911.github.io/Lumina-Launcher/studio.html">
+  <link rel="canonical" href="https://j-chou-911.github.io/Lumina-Launcher/studio.html">
+  <link rel="icon" href="assets/brand/lumina.png" type="image/png">
+  <link rel="stylesheet" href="assets/site.css?v=23e4685534">
+  <link rel="stylesheet" href="assets/studio.css?v=c3ae7c02cd">
+  <script src="assets/site.js?v=fd8ed86b74" defer></script>
+  <script src="assets/studio.js?v=338f713947" defer></script>
+</head>
+<body id="top" data-studio>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
+    <symbol id="black" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+  </svg>
+  <a class="skip" href="#main" data-zh="跳至正文">Skip to content</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a href="index.html" data-page class="brand"><img src="assets/brand/lumina.png" alt="" width="34" height="34">Lumina</a>
+      <nav aria-label="Navigation" data-label="页面导航">
+        <a href="index.html" data-zh="启动器" data-page>Launcher</a>
+        <a href="blueprints.html" data-zh="蓝图" data-page>Blueprints</a>
+        <a href="#compare" data-zh="成图对比">Compare</a>
+        <a href="#workflow" data-zh="导出流程">Workflow</a>
+      </nav>
+      <div class="preferences js-only">
+        <div class="themes" role="group" aria-label="Page theme" data-label="网页主题">
+          <button type="button" data-mode="light" aria-label="Light" data-label="浅色" aria-pressed="true"><svg class="ico"><use href="#sun"/></svg></button>
+          <button type="button" data-mode="dark" aria-label="Dark" data-label="深色" aria-pressed="false"><svg class="ico"><use href="#moon"/></svg></button>
+          <button type="button" data-mode="oled" aria-label="OLED Black" data-label="OLED 纯黑" aria-pressed="false"><svg class="ico"><use href="#black"/></svg></button>
+        </div>
+        <button id="language"><svg class="ico"><use href="#world"/></svg><span lang="zh-CN">中文</span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section id="compare" class="wrap" aria-labelledby="name">
+      <div class="studio-head">
+        <div>
+          <p class="eyebrow" data-zh="Lumina · 蓝图扩展">Lumina · Blueprints</p>
+          <h1 id="name" data-zh="渲染与导出">Rendering and Export</h1>
+        </div>
+        <p data-zh="同一座仓库，同一个视角。拖动分界线，看看轻量和光追怎样处理阴影与反射。">One warehouse, one camera. Drag the divider to compare shadows and reflections in Light and Trace.</p>
+      </div>
+      <div class="workbench">
+        <figure>
+          <div class="canvas" id="canvas" aria-busy="false">
+            <div class="backdrop" aria-hidden="true"></div>
+            <div class="renders" aria-hidden="true">
+              <div><img src="assets/studio/day-light.webp" width="1600" height="1000" fetchpriority="high" alt=""></div>
+              <div><img src="assets/studio/day-trace.webp" width="1600" height="1000" fetchpriority="high" alt=""></div>
+            </div>
+            <span class="tag light" data-zh="轻量">Light</span>
+            <span class="tag trace" data-zh="光追">Trace</span>
+            <span class="divider" aria-hidden="true">
+              <svg viewBox="0 0 36 36" class="ico"><path d="M13 12 7 18l6 6m10-12 6 6-6 6"/></svg>
+            </span>
+            <input class="js-only" type="range" id="split" aria-label="Light on the left, Trace on the right" data-label="左侧轻量，右侧光追" min="0" max="100" value="50" aria-describedby="caption">
+          </div>
+          <figcaption id="caption">
+            <span data-zh="「911 的急急仓库」第二代 · 原版与模组材质">Warehouse II · Vanilla and mod textures</span>
+            <button type="button" class="detail js-only" id="detail" aria-pressed="false">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
+              <span data-zh="查看局部">Close-up</span>
+            </button>
+          </figcaption>
+        </figure>
+        <aside class="controls js-only" aria-label="Comparison controls" data-label="对比设置">
+          <section>
+            <h2 id="lighting" data-zh="布光">Lighting</h2>
+            <div class="choice" role="group" aria-labelledby="lighting">
+              <button type="button" data-scene="day" aria-pressed="true" data-zh="日光">Daylight</button>
+              <button type="button" data-scene="dusk" aria-pressed="false" data-zh="低角度">Low sun</button>
+              <button type="button" data-scene="lamps" aria-pressed="false" data-zh="点光源">Local</button>
+            </div>
+            <div class="setup" aria-live="polite">
+              <p data-about="day" data-zh="太阳在斜上方。留意屋檐下的明暗和木板之间的接缝。">The sun sits high above the roof. Follow the shade under the eaves and the seams between planks.</p>
+              <p data-about="dusk" hidden data-zh="太阳降到地平线上方 14°。观察墙面阴影的长度和背光处的细节。">The sun is 14° above the horizon. Look for longer shadows and detail on the unlit side.</p>
+              <p data-about="lamps" hidden data-zh="关闭日光，用两盏暖光和两盏冷光照亮仓库。看看两种颜色在哪里交汇。">With daylight off, two warm lamps and two cool ones light the warehouse. Look for where the colors meet.</p>
+            </div>
+            <p id="loading" role="status" hidden data-zh="正在载入成图…">Loading images…</p>
+            <p id="load-error" role="alert" hidden data-zh="成图加载失败，请重新选择布光或刷新页面。">Couldn’t load this pair. Select the lighting again or reload the page.</p>
+          </section>
+          <section>
+            <h2 id="background" data-zh="背景">Background</h2>
+            <div class="choice" role="group" aria-labelledby="background">
+              <button type="button" data-bg="clear" aria-pressed="false"><i aria-hidden="true"></i><span data-zh="透明">Transparent</span></button>
+              <button type="button" data-bg="gray" aria-pressed="true"><i aria-hidden="true"></i><span data-zh="灰色">Gray</span></button>
+            </div>
+            <label><span data-zh="明度">Brightness</span><input id="gray" type="range" min="0" max="100" value="64"></label>
+            <label><span data-zh="颗粒">Grain</span><input id="grain" type="range" min="0" max="100" value="18"></label>
+          </section>
+        </aside>
+      </div>
+      <p class="disclosure" data-zh="这里展示两款扩展实际导出的六张成图，已压缩供网页浏览。网页只切换样图和模拟背景，不在你的设备上运行光追。">These six exports from Lumina are compressed for the web. This page switches images and simulates backgrounds. It runs no ray tracing on your device.</p>
+    </section>
+    <section id="workflow" class="separator">
+      <div class="wrap workflow">
+        <div>
+          <p class="eyebrow" data-zh="在启动器中">In the launcher</p>
+          <h2 data-zh="从蓝图到 PNG">From schematic to PNG</h2>
+          <a href="blueprints.html#create" data-page class="text-link"><span data-zh="逐层查看仓库">Explore the layers</span><svg class="ico" aria-hidden="true"><use href="#up-right"/></svg></a>
+        </div>
+        <ol>
+          <li>
+            <h3 data-zh="取景和材质">Frame the shot</h3>
+            <p data-zh="旋转、平移，或放大到某个局部。可选用实例中已启用的资源包，按游戏内的优先级叠加。">Orbit the build, pan or zoom in on a detail. Apply the enabled resource packs from an instance in their in-game priority order.</p>
+          </li>
+          <li>
+            <h3 data-zh="选光影，调光源">Choose the lighting</h3>
+            <p data-zh="可以直接导出，也可以加装轻量或光追光影。调整太阳，或关掉自然光，摆放最多四盏全向灯、聚光灯或灯管。光追导出需要兼容的显卡。">Export directly, or add Light or Trace. Move the sun, or turn off natural light and place up to four omnidirectional lights, spotlights or tubes. Trace exports require a compatible GPU.</p>
+          </li>
+          <li>
+            <h3 data-zh="排队渲染，挑选成图">Queue views and save your picks</h3>
+            <p data-zh="可选透明或灰色背景，分辨率从 1080p 到 8K。保持启动器运行，离开编辑器后仍会依次渲染。完成后点任务旁的保存按钮，选择要保留的图片。">Choose a transparent or gray background and a resolution from 1080p to 8K. Leave the editor with Lumina running to process the queue in order. Use the save button on each finished image you want to keep.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section id="sign-in" class="separator">
+      <div class="wrap release">
+        <h2 data-zh="小范围邀请测试">Invite-only testing</h2>
+        <p data-zh="受邀用户先安装「蓝图」，再添加「渲染与导出」。两种光影都可独立选装。当前仅验证了 Windows 11 x64，暂不开放下载或报名。">Invited testers can add Rendering and Export to Blueprints, then install either lighting extension or both. Tested on Windows 11 x64. Downloads and sign-ups remain closed.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="separator">
+    <div class="wrap">
+      <div class="row">
+        <a class="brand" href="#top"><img src="assets/brand/lumina.png" width="30" height="30" alt="">Lumina</a>
+        <a href="https://slint.dev/" class="attribution"><img loading="lazy" src="assets/brand/made-with-slint.png" alt="Made with Slint" width="424" height="194"></a>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/J-Chou-911/Lumina-Launcher">GitHub</a>
+        <a data-page href="blueprints.html" data-zh="蓝图">Blueprints</a>
+        <a data-notes="english" href="https://github.com/J-Chou-911/Lumina-Launcher/blob/main/docs/extensions.md" data-zh="第三方扩展">Third-party extensions</a>
+        <a data-notes="english" href="https://github.com/J-Chou-911/Lumina-Launcher/blob/main/docs/rights.md" data-zh="使用与许可">Licenses</a>
+      </div>
+      <p data-zh="Lumina 是独立项目，非 Minecraft 官方产品，未获 Mojang 或 Microsoft 批准，与两者均无关联。">Lumina is an independent project. It is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.</p>
+    </div>
+  </footer>
+</body>
+</html>

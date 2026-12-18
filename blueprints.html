@@ -13,11 +13,11 @@
   <meta property="og:url" content="https://j-chou-911.github.io/Lumina-Launcher/blueprints.html">
   <link rel="canonical" href="https://j-chou-911.github.io/Lumina-Launcher/blueprints.html">
   <link rel="icon" href="assets/brand/lumina.png" type="image/png">
-  <link rel="preload" href="assets/demo/scenes/sable-vehicle.json" as="fetch" crossorigin>
+  <link rel="preload" href="assets/demo/scenes/sable-vehicle.json?v=ac3fc98239" as="fetch" crossorigin>
   <link rel="preload" href="assets/demo/art/launcher.webp" as="image">
-  <link rel="stylesheet" href="assets/site.css?v=aebc91d1">
-  <script src="assets/demo/player.js?v=e4b2d3d2" defer></script>
-  <script src="assets/site.js?v=9f2fe942" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=23e4685534">
+  <script src="assets/demo/player.js?v=ac3fc98239" defer></script>
+  <script src="assets/site.js?v=fd8ed86b74" defer></script>
 </head>
 <body id="top" data-plugin>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -45,6 +45,7 @@
         <a href="#sable">Sable</a>
         <a href="#create">Create</a>
         <a href="#cms">CMS</a>
+        <a href="studio.html" data-page data-zh="渲染">Render</a>
         <a href="#installation" data-zh="安装">Install</a>
       </nav>
       <div class="preferences js-only">
@@ -60,19 +61,19 @@
   <main id="main">
     <section class="intro wrap" aria-labelledby="name">
       <div class="intro-copy">
-        <p class="eyebrow" data-zh="Lumina · 可选插件 · 开发中">Lumina · Optional plugin · In development</p>
+        <p class="eyebrow" data-zh="Lumina · 官方扩展 · 邀请测试">Lumina · Official extension · Invite only</p>
         <h1 id="name" data-zh="机械动力蓝图库">Create schematics</h1>
         <p class="lead" data-zh="用实例中的模型与材质逐层预览蓝图，核对材料清单。">Preview builds layer by layer and check materials using the models and textures in your instance.</p>
         <div class="actions">
-          <a class="button primary" href="#sable"><span data-zh="交互预览">Interactive preview</span><svg class="ico"><use href="#down"/></svg></a>
-          <a class="button secondary" data-page href="index.html#extensions"><span data-zh="返回启动器">Lumina Launcher</span></a>
+          <a class="button primary" href="#sable"><span data-zh="交互预览">Preview</span><svg class="ico"><use href="#down"/></svg></a>
+          <a class="button secondary" data-page href="studio.html"><span data-zh="渲染与导出">Render &amp; Export</span></a>
         </div>
       </div>
       <figure class="hero-clip window" data-clip="sable-vehicle" id="sable-vehicle">
         <button type="button" class="stage preview" aria-label="View A Sable vehicle in the Create schematics viewer. Hover to play, click to enlarge." data-label="查看在蓝图扩展中预览 Sable 越野车。悬停播放，点击放大。" data-view>
           <canvas id="intro-demo" class="demo" width="8" height="5" aria-hidden="true"></canvas>
           <span class="timeline" aria-hidden="true"><span></span></span>
-          <noscript><img src="assets/screenshots/sable-vehicle.webp" width="1200" height="750" alt="A Sable vehicle in the Create schematics viewer. Hover to play, click to enlarge." data-alt="在蓝图扩展中预览 Sable 越野车。悬停播放，点击放大。"></noscript>
+          <noscript><img src="assets/screenshots/sable-vehicle.webp?v=ca865ab51b" width="1200" height="750" alt="A Sable vehicle in the Create schematics viewer. Hover to play, click to enlarge." data-alt="在蓝图扩展中预览 Sable 越野车。悬停播放，点击放大。"></noscript>
         </button>
         <figcaption>
           <button class="play js-only" id="intro-play" aria-label="Play"><svg class="ico"><use href="#play-icon"/></svg></button>
@@ -191,7 +192,7 @@
           <div class="feature-copy">
 
             <h2 data-zh="浏览 CMS 蓝图站">Browse CMS</h2>
-            <p data-zh="涵涵子 · 555刷铁机 · 1.21.1 NeoForge / 1.20.1 Forge">555 Iron Farm by 涵涵子 · 1.21.1 NeoForge / 1.20.1 Forge</p>
+            <p data-zh="按游戏版本和加载器筛选，打开详情选择对应的附件。演示作品为涵涵子的「555 刷铁机」。">Filter by game version and loader, then open a build to pick its matching file. Featuring 涵涵子’s 555 Iron Farm.</p>
 
           </div>
           <article class="clip" id="cms" data-clip="cms">
@@ -206,11 +207,27 @@
         </div>
       </div>
     </section>
+    <section class="separator" id="studio">
+      <div class="wrap render-tour">
+        <a class="render-sample" href="studio.html" data-page aria-label="Compare Light and Trace on the same schematic" data-label="对比同一张蓝图的轻量与光追成图">
+          <img src="assets/studio/day-light.webp" alt="" loading="lazy" width="1600" height="1000">
+          <img src="assets/studio/lamps-trace.webp" alt="" loading="lazy" width="1600" height="1000">
+          <span class="sample-light" data-zh="日光">Daylight</span>
+          <span class="sample-dark" data-zh="点光源">Local lights</span>
+        </a>
+        <div>
+          <p class="eyebrow" data-zh="蓝图扩展">Blueprints</p>
+          <h2 data-zh="渲染与导出">Rendering and Export</h2>
+          <p class="render-note" data-zh="转动太阳，或在仓库外布置几盏灯。选定视角和资源包，把全景或局部排入队列，最高可保存为 8K PNG。">Move the sun or place lights around the warehouse. Pick a view and resource packs, then queue wide shots or close-ups for export as PNGs up to 8K.</p>
+          <a href="studio.html" data-page class="text-link"><span data-zh="拖动对比轻量和光追">Compare Light and Trace</span><svg class="ico" aria-hidden="true"><use href="#up-right"/></svg></a>
+        </div>
+      </div>
+    </section>
     <section id="installation" class="separator">
       <div class="wrap">
         <div class="section-head">
           <div><h2 data-zh="安装蓝图库">Installing the plugin</h2></div>
-          <p data-zh="在顶部「+」中选择或拖入 Lumina-Create.lumina。插件仍在开发中，暂未开放下载。">Open + in the top bar and select or drop Lumina-Create.lumina. The plugin is still in development and unavailable for public download.</p>
+          <p data-zh="受邀用户可在顶部「+」页选择或拖入 Lumina-Create.lumina。安装后仍停留在这里，可继续添加子扩展，也可从顶部进入蓝图。暂不开放下载。">Invited testers can select or drop Lumina-Create.lumina in the + menu. Stay there to add optional components, or open Blueprints from the top bar. Downloads remain private.</p>
         </div>
         <a class="text-link" href="index.html#extension-install" data-page><span data-zh="查看安装演示">Watch installation</span><svg class="ico"><use href="#up-right"/></svg></a>
       </div>
@@ -220,7 +237,13 @@
     <div class="wrap">
       <div class="row">
         <a class="brand" href="#top"><img src="assets/brand/lumina.png" width="30" height="30" alt="">Lumina</a>
-        <a class="text-link" href="https://github.com/J-Chou-911/Lumina-Launcher">GitHub <svg class="ico"><use href="#up-right"/></svg></a>
+        <a href="https://slint.dev/" class="attribution"><img loading="lazy" src="assets/brand/made-with-slint.png" alt="Made with Slint" width="424" height="194"></a>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/J-Chou-911/Lumina-Launcher">GitHub</a>
+        <a data-page href="studio.html" data-zh="渲染与导出">Rendering and Export</a>
+        <a data-notes="english" href="https://github.com/J-Chou-911/Lumina-Launcher/blob/main/docs/extensions.md" data-zh="第三方扩展">Third-party extensions</a>
+        <a data-notes="english" href="https://github.com/J-Chou-911/Lumina-Launcher/blob/main/docs/rights.md" data-zh="使用与许可">Licenses</a>
       </div>
       <p data-zh="Lumina 是独立项目，非 Minecraft 官方产品，未获 Mojang 或 Microsoft 批准，与两者均无关联。">Lumina is an independent project. It is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.</p>
     </div>

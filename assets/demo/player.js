@@ -4,6 +4,7 @@
   // Each scene is a compact display list captured from the launcher's 1200 × 750 layout.
   const root = document.documentElement;
   const media = new URL("./", document.currentScript.src);
+  const revision = new URL(document.currentScript.src).search;
   const scenes = new Map();
   const images = new Map();
   const paths = new Map();
@@ -26,7 +27,7 @@
   }
 
   async function readScene(name) {
-    const response = await fetch(new URL("scenes/" + name + ".json", media));
+    const response = await fetch(new URL("scenes/" + name + ".json" + revision, media));
     if (!response.ok) throw Error("Cannot load " + name);
     const model = await response.json();
     // A run reuses a span of the preceding frame, optionally translated as one group.

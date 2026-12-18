@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lumina Launcher · Minecraft: Java Edition for Windows</title>
-  <meta name="description" content="Lumina is a lightweight Minecraft: Java Edition launcher written in Rust. Compare memory use, parallel downloads and Java discovery on Windows.">
+  <meta name="description" content="Lumina is a lightweight Minecraft: Java Edition launcher written in Rust. Explore instance management, mod downloads and Create schematic rendering in the Windows 11 invite-only build.">
   <meta name="theme-color" content="#fbf9f5">
   <meta property="og:title" content="Lumina Launcher">
   <meta property="og:type" content="website">
-  <meta property="og:description" content="A native Rust launcher for Minecraft: Java Edition. Fast Java discovery, segmented downloads, modpack tools and optional plugins.">
+  <meta property="og:description" content="Manage Minecraft: Java Edition instances and mods, inspect Create schematics and compare rendered views. Invite-only testing.">
   <meta property="og:image" content="https://j-chou-911.github.io/Lumina-Launcher/assets/brand/cover.png">
   <meta property="og:url" content="https://j-chou-911.github.io/Lumina-Launcher/">
   <link rel="canonical" href="https://j-chou-911.github.io/Lumina-Launcher/">
   <link rel="icon" href="assets/brand/lumina.png" type="image/png">
-  <link rel="preload" href="assets/demo/scenes/instances.json" as="fetch" crossorigin>
+  <link rel="preload" href="assets/demo/scenes/instances.json?v=ac3fc98239" as="fetch" crossorigin>
   <link rel="preload" href="assets/demo/art/launcher.webp" as="image">
-  <link rel="stylesheet" href="assets/site.css?v=aebc91d1">
-  <script src="assets/demo/player.js?v=e4b2d3d2" defer></script>
-  <script src="assets/site.js?v=9f2fe942" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=23e4685534">
+  <script src="assets/demo/player.js?v=ac3fc98239" defer></script>
+  <script src="assets/site.js?v=fd8ed86b74" defer></script>
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -42,10 +42,11 @@
     <div class="wrap mast-inner">
       <a href="#top" class="brand"><img src="assets/brand/lumina.png" alt="" width="34" height="34">Lumina</a>
       <nav aria-label="On this page" data-label="页面导航">
-        <a href="#measurements" data-zh="性能">Performance</a>
-        <a href="#screenshots" data-zh="界面">Interface</a>
-        <a href="#extensions" data-zh="插件">Plugins</a>
-        <a href="#sign-in" data-zh="项目状态">Status</a>
+        <a href="#measurements" data-zh="性能">Stats</a>
+        <a href="#screenshots" data-zh="界面">Tour</a>
+        <a href="#extensions" data-zh="扩展">Extensions</a>
+        <a href="studio.html" data-page data-zh="渲染">Render</a>
+        <a href="#sign-in" data-zh="状态">Status</a>
       </nav>
       <div class="preferences js-only">
         <div class="themes" role="group" aria-label="Page theme" data-label="网页主题">
@@ -60,9 +61,9 @@
   <main id="main">
     <section class="intro wrap" aria-labelledby="name">
       <div class="intro-copy">
-        <p class="platform"><svg class="ico" aria-hidden="true"><use href="#win"/></svg> Windows x64 <i></i> <span data-zh="Minecraft Java 版">Minecraft: Java Edition</span></p>
+        <p class="platform"><svg class="ico" aria-hidden="true"><use href="#win"/></svg> Windows 11 x64 <i></i> <span data-zh="Minecraft Java 版">Minecraft: Java Edition</span></p>
         <h1 id="name">Lumina<svg class="spark" viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M24 0C27 17 30 21 48 24C31 27 27 31 24 48C21 31 17 27 0 24C17 21 21 17 24 0Z"/></svg></h1>
-        <p class="lead" data-zh="基于 Rust 的轻量级全功能启动器。&#10;可选插件按需加载。">A lightweight, full-featured launcher written in Rust, with optional plugins that load on demand.</p>
+        <p class="lead" data-zh="分开管理游戏实例、模组与整合包。&#10;装上蓝图扩展，还能直接预览和渲染作品。">Manage instances, mods and modpacks in a lightweight Rust launcher. Add Blueprints to preview and render your builds.</p>
         <div class="actions">
           <a class="button primary" href="#screenshots"><span data-zh="查看演示">Explore Lumina</span><svg class="ico" aria-hidden="true"><use href="#down"/></svg></a>
           <a class="button secondary" href="https://github.com/J-Chou-911/Lumina-Launcher">GitHub <svg class="ico" aria-hidden="true"><use href="#up-right"/></svg></a>
@@ -72,7 +73,7 @@
           <button type="button" class="preview stage" aria-label="View Lumina on Windows with two installed instances" data-label="查看Lumina 主窗口中的两套游戏实例" data-view>
             <canvas id="intro-demo" class="demo" width="8" height="5" aria-hidden="true"></canvas>
             <span class="timeline" aria-hidden="true"><span></span></span>
-            <noscript><img fetchpriority="high" src="assets/screenshots/instances.webp" width="1200" height="750" alt="Lumina on Windows with two installed instances" data-alt="Lumina 主窗口中的两套游戏实例" draggable="false"></noscript>
+            <noscript><img fetchpriority="high" src="assets/screenshots/instances.webp?v=fc11108e64" width="1200" height="750" alt="Lumina on Windows with two installed instances" data-alt="Lumina 主窗口中的两套游戏实例" draggable="false"></noscript>
           </button>
           <figcaption>
             <span class="clip-title sr-only" data-zh="Lumina · 启动">Lumina · Play</span>
@@ -83,14 +84,14 @@
     </section>
     <section class="wrap numbers" id="measurements" aria-label="Performance" data-label="性能">
       <dl class="highlights">
-        <div><dt data-zh="首页内存占用">Home screen memory</dt><dd>32.9<span>MiB</span></dd></div>
-        <div><dt data-zh="启动至窗口响应">Window ready</dt><dd>48<span>ms</span></dd></div>
-        <div><dt data-zh="跨盘识别 5 套 Java">Java scan · 5 runtimes</dt><dd>112<span>ms</span></dd></div>
-        <div><dt data-zh="主程序大小">Executable size</dt><dd>19.8<span>MiB</span></dd></div>
+        <div><dt data-zh="全新配置 · 空闲内存">Idle · clean profile</dt><dd>32.63<span>MiB</span></dd></div>
+        <div><dt data-zh="启动至输入就绪">Time to input idle</dt><dd>62<span>ms</span></dd></div>
+        <div><dt data-zh="扫描 5 套 Java · 早期测试">Java scan · earlier test</dt><dd>112<span>ms</span></dd></div>
+        <div><dt data-zh="主程序大小">Executable size</dt><dd>22.23<span>MiB</span></dd></div>
       </dl>
       <div class="performance">
         <div class="footprint">
-          <div class="row"><h2 data-zh="启动器内存占用">Launcher memory</h2><span class="unit">MiB</span></div>
+          <div class="row"><h2 data-zh="内存占用 · 早期版本">Memory · earlier build</h2><span class="unit">MiB</span></div>
           <dl class="comparison">
             <div style="--amount:65.88%"><dt data-zh="首页">Home</dt><dd>32.9</dd></div>
             <div style="--amount:79.52%"><dt data-zh="浏览 224 个模组">Browsing 224 mods</dt><dd>39.8</dd></div>
@@ -100,7 +101,7 @@
         </div>
         <div class="transfer">
           <div class="row">
-            <h2 data-zh="分片下载 · 本机限速测试">Segmented download · Local test</h2>
+            <h2 data-zh="分片下载 · 早期限速测试">Segmented download · earlier test</h2>
             <button type="button" id="replay" class="icon-link js-only" aria-label="Replay the recorded segment timings" data-label="重放实测分片进度"><svg class="ico" aria-hidden="true"><use href="#again"/></svg></button>
           </div>
           <div class="rates">
@@ -117,6 +118,7 @@
         </div>
       </div>
       <div class="test-link">
+        <p data-zh="空闲内存和启动时间来自同一次本机测试。分片下载在本机模拟单连接限速，实际网速因线路而异。">Idle memory and startup time come from one local run. The earlier download test capped each connection locally. Internet speeds vary.</p>
         <a class="text-link" href="https://github.com/J-Chou-911/Lumina-Launcher/blob/main/docs/benchmarks.md" data-notes><span data-zh="测试条件与原始数据">Method and raw data</span><svg class="ico" aria-hidden="true"><use href="#up-right"/></svg></a>
       </div>
     </section>
@@ -140,7 +142,7 @@
           <figure class="window" id="get-mods" data-clip="get-mods">
           <button type="button" class="preview stage" aria-label="View Installed mods and Modrinth results filtered for the active instance" data-label="查看当前实例的模组与对应版本的 Modrinth 搜索结果" data-view>
             <canvas class="demo" width="8" height="5" aria-hidden="true"></canvas>
-            <noscript><img loading="lazy" src="assets/screenshots/get-mods.webp" width="1200" height="750" alt="Installed mods and Modrinth results filtered for the active instance" data-alt="当前实例的模组与对应版本的 Modrinth 搜索结果" draggable="false"></noscript>
+            <noscript><img loading="lazy" src="assets/screenshots/get-mods.webp?v=f7b964cf03" width="1200" height="750" alt="Installed mods and Modrinth results filtered for the active instance" data-alt="当前实例的模组与对应版本的 Modrinth 搜索结果" draggable="false"></noscript>
           </button>
           <figcaption>
             <span class="clip-title sr-only" data-zh="模组管理与下载">Modrinth split view</span>
@@ -218,8 +220,8 @@
       <div class="wrap extension">
         <div class="extension-copy">
           <div class="plugin-mark" aria-hidden="true"><i></i><i></i><i></i><b>+</b></div>
-          <h2 data-zh="一切皆插件">Everything is a plugin</h2>
-          <p data-zh="可选插件安装后出现在顶部导航栏。「机械动力蓝图库」正在开发中。">Optional plugins appear in the top bar. The first one, Create schematics, is in development.</p>
+          <h2 data-zh="按需安装扩展">Choose your extensions</h2>
+          <p data-zh="在「+」页安装蓝图，先看结构和材料。想出图时再加上「渲染与导出」，轻量和光追两种光影可以分别安装。">Start with Blueprints in the + menu to explore builds and materials. Add Rendering and Export for still images. Light and Trace can then be installed independently.</p>
           <a class="text-link" data-page href="blueprints.html"><span data-zh="预览 Create 与 Sable 蓝图">Explore Create and Sable</span><svg class="ico" aria-hidden="true"><use href="#up-right"/></svg></a>
         </div>
         <figure class="window" id="extension-install" data-clip="extensions">
@@ -233,10 +235,26 @@
         </figure>
       </div>
     </section>
+    <section class="separator" id="studio">
+      <div class="wrap render-tour">
+        <a class="render-sample" href="studio.html" data-page aria-label="Compare Light and Trace on the same schematic" data-label="对比同一张蓝图的轻量与光追成图">
+          <img src="assets/studio/day-light.webp" alt="" loading="lazy" width="1600" height="1000">
+          <img src="assets/studio/lamps-trace.webp" alt="" loading="lazy" width="1600" height="1000">
+          <span class="sample-light" data-zh="日光">Daylight</span>
+          <span class="sample-dark" data-zh="点光源">Local lights</span>
+        </a>
+        <div>
+          <p class="eyebrow" data-zh="蓝图扩展">Blueprints</p>
+          <h2 data-zh="渲染与导出">Rendering and Export</h2>
+          <p class="render-note" data-zh="转动太阳，或在仓库外布置几盏灯。选定视角和资源包，把全景或局部排入队列，最高可保存为 8K PNG。">Move the sun or place lights around the warehouse. Pick a view and resource packs, then queue wide shots or close-ups for export as PNGs up to 8K.</p>
+          <a href="studio.html" data-page class="text-link"><span data-zh="拖动对比轻量和光追">Compare Light and Trace</span><svg class="ico" aria-hidden="true"><use href="#up-right"/></svg></a>
+        </div>
+      </div>
+    </section>
     <section id="sign-in" class="separator">
       <div class="wrap release">
-        <h2 data-zh="邀请测试筹备中">Private beta in preparation</h2>
-        <p data-zh="永久免费，暂未开放下载。启动游戏需要个人 Microsoft 账户及 Minecraft Java 版游戏权益。">Free to use. No public download yet. Playing requires a personal Microsoft account with access to Minecraft: Java Edition.</p>
+        <h2 data-zh="小范围邀请测试">Invite-only testing</h2>
+        <p data-zh="目前仅在 Windows 11 x64 上验证，暂不开放下载或报名。CurseForge 接口仍待授权。Lumina 免费使用，启动游戏需要拥有 Minecraft Java 版权益的个人 Microsoft 账户。">Tested on Windows 11 x64. Downloads and sign-ups are closed while CurseForge API access is pending. Lumina is free. Playing requires a personal Microsoft account with access to Minecraft: Java Edition.</p>
       </div>
     </section>
   </main>
@@ -244,7 +262,13 @@
     <div class="wrap">
       <div class="row">
         <a class="brand" href="#top"><img src="assets/brand/lumina.png" width="30" height="30" alt="">Lumina</a>
-        <a class="text-link" href="https://github.com/J-Chou-911/Lumina-Launcher">GitHub <svg class="ico"><use href="#up-right"/></svg></a>
+        <a href="https://slint.dev/" class="attribution"><img loading="lazy" src="assets/brand/made-with-slint.png" alt="Made with Slint" width="424" height="194"></a>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/J-Chou-911/Lumina-Launcher">GitHub</a>
+        <a data-page href="studio.html" data-zh="渲染与导出">Rendering and Export</a>
+        <a data-notes="english" href="https://github.com/J-Chou-911/Lumina-Launcher/blob/main/docs/extensions.md" data-zh="第三方扩展">Third-party extensions</a>
+        <a data-notes="english" href="https://github.com/J-Chou-911/Lumina-Launcher/blob/main/docs/rights.md" data-zh="使用与许可">Licenses</a>
       </div>
       <p data-zh="Lumina 是独立项目，非 Minecraft 官方产品，未获 Mojang 或 Microsoft 批准，与两者均无关联。">Lumina is an independent project. It is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.</p>
     </div>

@@ -1,0 +1,22 @@
+Lumina website and public repository
+Lumina 官网与公开仓库许可
+
+简体中文
+
+本仓库用于展示 Lumina，包含网站、网页演示、文档和测试数据。各权利人保留对其原创内容未明确授予的权利。
+
+欢迎浏览网站、体验演示、分享官方链接，以及在标明来源的情况下引用公开的测试结果。使用 GitHub 时，用户可以在平台条款允许的范围内查看并在 GitHub 上创建仓库副本（Fork）。
+
+除上述授权、适用法律允许的情形或权利人另行书面许可外，本许可不授权转载整站、发布修改版、将受保护的代码与素材用于其他产品或以 Lumina 官方名义分发作品。
+
+本仓库不提供启动器或官方扩展的源码及安装文件。其各自的许可和第三方扩展说明见 docs/rights.md。第三方软件、名称、图标、游戏素材和社区作品的权利归其各自权利人。本许可不改变既有的有效授权，不限制适用法律赋予的权利。
+
+English
+
+This repository presents Lumina through its website, interactive demos, documentation and test data. The respective rights holders reserve all rights in their original contributions that are not expressly granted.
+
+You may visit the site, try the demos, share official links and cite the published measurements with attribution. You may view and fork this repository on GitHub to the extent permitted by GitHub’s terms.
+
+Except as permitted above, by applicable law or by separate written permission from the rights holders, this license does not authorize republishing the site, distributing modified versions, incorporating protected code or assets into other products, or distributing work under Lumina’s official identity.
+
+This repository does not include launcher or official extension source code or installers. See docs/rights.md for the applicable product licenses and third-party extension policy. Third-party software, names, icons, game assets and community work remain the property of their respective rights holders. This license preserves previously granted valid permissions and statutory rights.

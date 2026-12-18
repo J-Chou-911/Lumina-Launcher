@@ -1,0 +1,22 @@
+Lumina 启动器使用许可
+Lumina Launcher License
+
+简体中文
+
+本许可适用于 Lumina 启动器的自有程序、界面、图标及随附原创文档。各权利人保留未明确授予的权利。官方扩展另有许可，第三方组件和素材遵循其各自的许可。
+
+通过官方渠道或经授权取得启动器的用户，可以在自己的设备上安装、运行和备份所获版本，并分享官方页面的链接。受邀测试者可以在获准的范围内测试和反馈。获得测试资格不包含转发安装文件或邀请他人的授权。
+
+除法律另有规定或权利人另行书面授权外，不得公开或向他人提供启动器、其源码或受保护的组成部分，包括转载、镜像、转售、重新打包、分发修改版或随其他产品分发。不得冒用 Lumina 官方身份，或使他人误以为第三方版本由官方发布、维护或担保。
+
+本许可不限制依法享有的权利，不改变此前已有效授予的许可。用户对自己的实例、存档、蓝图及输出内容享有的权利不因使用启动器而转移。
+
+English
+
+This license covers the original software, interface, icons, and accompanying documentation of the Lumina launcher. The respective rights holders reserve all rights not expressly granted. Official extensions are licensed separately. Third-party components and assets retain their own licenses.
+
+Users who obtain Lumina from an official or authorized source may install, run, and back up that version on their own devices and share links to official pages. Invited testers may evaluate the software and provide feedback within the scope of their invitation. An invitation does not authorize sharing installation files or extending invitations to others.
+
+Except as permitted by law or separately authorized in writing by the rights holders, do not publish or supply the launcher, its source code, or protected components to others. This includes reposting, mirroring, reselling, repackaging, distributing modified builds, and bundling with other products. Do not impersonate Lumina or imply official publication, maintenance, or endorsement of a third-party build.
+
+This license preserves statutory rights and previously granted valid licenses. Using the launcher does not transfer any rights users have in their own instances, saves, blueprints, or output.

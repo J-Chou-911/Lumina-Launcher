@@ -46,6 +46,7 @@
   const layerButton = get("#layer-play");
   const originalTitle = document.title;
   const pluginPage = document.body.hasAttribute("data-plugin");
+  const studioPage = document.body.hasAttribute("data-studio");
   const pageLinks = all("[data-page]").map(link => [link, link.getAttribute("href").split("#")]);
   const translations = [
     ["[data-zh]", "zh", "textContent"],
@@ -74,7 +75,7 @@
   }
   function setLanguage() {
     doc.lang = t("en", "zh-CN");
-    document.title = t(originalTitle, pluginPage ? "机械动力蓝图库 · Lumina 启动器" : "Lumina 启动器 · Windows 上的 Minecraft Java 版");
+    document.title = t(originalTitle, studioPage ? "渲染与导出 · Lumina 启动器" : pluginPage ? "机械动力蓝图库 · Lumina 启动器" : "Lumina 启动器 · Windows 上的 Minecraft Java 版");
     for (const [link, [destination, id]] of pageLinks) {
       link.href = destination + "?lang=" + doc.lang + (id ? "#" + id : "");
     }
@@ -84,12 +85,15 @@
     next.textContent = t("中文", "EN");
     next.lang = t("zh-CN", "en");
     get("#language").ariaLabel = t("切换到简体中文", "Switch to English");
+    for (const link of all("[data-notes]")) link.hash = chinese ? "简体中文" : link.dataset.notes;
+    if (studioPage) {
+      document.dispatchEvent(new Event("lumina-language"));
+      return;
+    }
     refreshControls();
     if (slider) describeLayer();
     if (model) describeModel();
     updateFilm();
-    const notes = get("[data-notes]");
-    if (notes) notes.hash = chinese ? "简体中文" : "";
   }
   get("#language").addEventListener("click", () => {
     chinese = !chinese;
@@ -100,6 +104,12 @@
       try { history.replaceState(null, "", "?" + query + location.hash); } catch { /* Local preview. */ }
     }
   });
+
+  if (studioPage) {
+    setLanguage();
+    doc.classList.add("js");
+    return;
+  }
 
   // All controls share the same native display lists, including the enlarged view.
   const filmPlay = get("#film-play");
